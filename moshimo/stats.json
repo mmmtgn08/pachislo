@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29 11:05",
+ "updated": "2026-11-30 11:43",
  "channel": {
   "subscribers": 14,
-  "views": 23437,
-  "videos": 18
+  "views": 25481,
+  "videos": 19
  },
  "videos": {
   "uUXOzAz0WQk": {
@@ -22,9 +22,9 @@
    "comment": 3
   },
   "5e1b38uQWTo": {
-   "view": 1458,
+   "view": 1459,
    "like": 12,
-   "comment": 1
+   "comment": 0
   },
   "HVGyBvj1yik": {
    "view": 4097,
@@ -52,28 +52,33 @@
    "comment": 3
   },
   "ciKSfOByyl8": {
-   "view": 1874,
+   "view": 1876,
    "like": 18,
    "comment": 3
   },
   "VRJTqdM6j1g": {
-   "view": 1216,
+   "view": 1225,
    "like": 4,
    "comment": 1
   },
   "rNm4fNZN9uw": {
-   "view": 1131,
+   "view": 1186,
    "like": 1,
    "comment": 3
   },
   "Vc5IjtLAM3c": {
-   "view": 1273,
+   "view": 1295,
    "like": 6,
    "comment": 1
   },
   "dDL39WbmZzs": {
-   "view": 993,
-   "like": 7,
+   "view": 1283,
+   "like": 8,
+   "comment": 1
+  },
+  "ucaJVl1f7S4": {
+   "view": 1187,
+   "like": 6,
    "comment": 1
   }
  }
