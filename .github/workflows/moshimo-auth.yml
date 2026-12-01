@@ -1,0 +1,47 @@
+name: moshimo-auth
+
+# YouTube のトークンを取り直す。url → (スマホで許可) → exchange の順に実行する。
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "url(許可ページのURLを作る) / exchange(許可後のコードをトークンに交換)"
+        required: true
+        default: "url"
+      code:
+        description: "exchange のとき: 許可後に開いた localhost のURLまるごと、またはコード"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: moshimo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auth
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          MODE: ${{ inputs.mode }}
+          CODE: ${{ inputs.code }}
+        run: |
+          if [ "$MODE" = "url" ]; then python3 tools/auth.py url
+          elif [ "$MODE" = "exchange" ]; then python3 tools/auth.py exchange "$CODE"
+          else echo "mode は url か exchange"; exit 1; fi
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A auth_url.txt token.enc 2>/dev/null || true
+          git add -A .
+          git diff --cached --quiet && exit 0
+          git commit -m "Auth: ${{ inputs.mode }}"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done
+          exit 1
