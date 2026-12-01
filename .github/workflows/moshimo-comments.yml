@@ -30,6 +30,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Load YouTube token
+        working-directory: .
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          if [ -f moshimo/token.enc ] && [ -n "$YT_CLIENT_SECRET" ]; then
+            t=$(openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -a -A -pass env:YT_CLIENT_SECRET -in moshimo/token.enc)
+            echo "::add-mask::$t"
+            echo "YT_TOKEN_NEW=$t" >> "$GITHUB_ENV"
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -40,7 +51,7 @@ jobs:
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN: ${{ env.YT_TOKEN_NEW || secrets.YT_REFRESH_TOKEN }}
           MODE: ${{ inputs.mode }}
           PLAN_JSON: ${{ inputs.plan_json }}
         run: |

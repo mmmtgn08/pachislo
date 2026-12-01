@@ -57,6 +57,7 @@ def fetch(videos: list[dict]) -> dict:
             s = it["statistics"]
             per[it["id"]] = {k: int(s.get(k + "Count", 0)) for k in ("view", "like", "comment")}
     return {
+        "analytics": analytics(creds),
         "updated": datetime.now(JST).strftime("%Y-%m-%d %H:%M"),
         "channel": {
             "subscribers": int(ch.get("subscriberCount", 0)),
@@ -64,6 +65,30 @@ def fetch(videos: list[dict]) -> dict:
             "videos": int(ch.get("videoCount", 0)),
         },
         "videos": per,
+    }
+
+
+def analytics(creds) -> dict:
+    """動画ごとの平均視聴率・平均視聴秒数・登録者増(YouTube Analytics。権限がなければ空)。"""
+    from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
+
+    try:
+        api = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        resp = api.reports().query(
+            ids="channel==MINE", startDate="2026-11-01", endDate=datetime.now(JST).strftime("%Y-%m-%d"),
+            metrics="views,averageViewDuration,averageViewPercentage,subscribersGained",
+            dimensions="video", sort="-views", maxResults=200,
+        ).execute()
+    except HttpError as e:
+        print(f"Analytics は取得できませんでした: {e.status_code}")
+        return {}
+    except Exception as e:  # トークンに権限がない(RefreshError など)
+        print(f"Analytics は取得できませんでした: {type(e).__name__}")
+        return {}
+    return {
+        r[0]: {"avg_sec": round(float(r[2]), 1), "avg_pct": round(float(r[3]), 1), "subs": int(r[4])}
+        for r in resp.get("rows", [])
     }
 
 
@@ -105,18 +130,23 @@ def report(stats: dict, videos: list[dict]) -> str:
         "",
         "## 動画ごと（再生の多い順）",
         "",
-        "| 投稿日 | タイトル | 再生 | 高評価 | コメント |",
-        "|---|---|---|---|---|",
+        "| 投稿日 | タイトル | 再生 | 高評価 | コメント | 平均視聴率 | 平均視聴秒 | 登録増 |",
+        "|---|---|---|---|---|---|---|---|",
     ]
+    an = stats.get("analytics") or {}
     for v, s in sorted(rows, key=lambda r: -r[1]["view"]):
         title = v["title"].replace(" #shorts", "").replace("|", "／")
         if v.get("format") == "long":
             title = "【長尺】" + title
         url = f"https://youtube.com/{'watch?v=' if v.get('format') == 'long' else 'shorts/'}{v['video_id']}"
-        lines.append(f"| {v['date']} | [{title}]({url}) | {fmt(s['view'])} | {fmt(s['like'])} | {fmt(s['comment'])} |")
+        a = an.get(v["video_id"], {})
+        extra = f"{a['avg_pct']}% | {a['avg_sec']}秒 | {a['subs']}" if a else "— | — | —"
+        lines.append(f"| {v['date']} | [{title}]({url}) | {fmt(s['view'])} | {fmt(s['like'])} | {fmt(s['comment'])} | {extra} |")
     if rows:
         avg = sum(s["view"] for _, s in rows) / len(rows)
         lines += ["", f"平均再生: {fmt(round(avg))}回 / 本（{len(rows)}本）"]
+    lines += ["", "- 平均視聴率・平均視聴秒・登録増は YouTube Analytics（2〜3日遅れで反映）。平均視聴率は100%を超えることがある（ループ再生）",
+              "- 平均視聴率が高い回ほど、YouTube が広く配りやすい。冒頭の数秒で離脱されていないかの目安にする"]
     return "\n".join(lines) + "\n"
 
 
