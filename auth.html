@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube 権限の追加</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--sub:#555;--btn:#1a73e8;--card:#f3f5f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#eee;--sub:#aaa;--card:#1e1e1e}}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.7}
+.card{background:var(--card);border-radius:12px;padding:16px;margin:16px 0}
+a.btn{display:block;text-align:center;background:var(--btn);color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-weight:bold;font-size:17px;margin-top:10px}
+p,li{color:var(--sub)} h2{margin:0 0 4px;font-size:18px}
+</style></head><body>
+<h1 style="font-size:20px">YouTube 権限の追加（2ステップ）</h1>
+<div class="card"><h2>① YouTube Analytics API を有効にする</h2>
+<p>開いたページで青い「有効にする」を押す（「管理」と出ていれば有効になっています）。</p>
+<a class="btn" href="https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com" target="_blank">APIのページを開く</a></div>
+<div class="card"><h2>② 許可する</h2>
+<ol><li>「もしも５秒後」のチャンネルのアカウントを選ぶ</li>
+<li>「確認されていません」と出たら「詳細」→「移動」</li>
+<li>権限は全部チェックして「続行」</li>
+<li>最後に「アクセスできません」の画面になればOK。<b>そのときのアドレス欄のURL（http://localhost/?code=…）を全部コピーしてチャットに貼る</b></li></ol>
+<a class="btn" href="https://accounts.google.com/o/oauth2/v2/auth?client_id=406923558783-s0u785bt4grgkfc8ldpveuonu78ned3c.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost&response_type=code&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fyoutube.upload+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fyoutube.force-ssl+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fyt-analytics.readonly&access_type=offline&prompt=consent">許可ページを開く</a></div>
+</body></html>
