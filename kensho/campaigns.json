@@ -1,0 +1,202 @@
+{
+ "updated": "2026-12-04T19:01+09:00",
+ "campaigns": [
+  {
+   "title": "東京新聞 冬のキャンペーン（北海道グルメ・ギフトカード）",
+   "sponsor": "東京新聞（中日新聞東京本社）",
+   "prize": "JTBトラベルギフト3万円分・JCBギフトカード1万円分・六花亭/ロイズ/柳月の銘菓・ラーメンなど（A〜J賞）",
+   "prize_value_yen": null,
+   "winners": 70,
+   "deadline": "2027-01-31",
+   "method": "web",
+   "requires_purchase": false,
+   "entry_url": "https://www.tokyo-np.co.jp/koudoku/2026huyu",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000079.000157553.html",
+   "terms_url": null,
+   "effort_min": 3,
+   "score": 80,
+   "reason": "当選70名と多く、Web応募だけで購読不要。告知が新聞の購読案内ページで目立たず、応募者が少なめと見込める。ギフトカード・食品と欲しいものに合う",
+   "steps": [
+    "応募ページを開く",
+    "案内に従って応募フォームに入力・送信（新聞の購読は不要）"
+   ],
+   "draft": null,
+   "warnings": [
+    "当選発表は2月末までの賞品発送をもって代える",
+    "応募ページの中身はまだ確認できていない（PR TIMES の告知で確認）"
+   ],
+   "id": "fe1751e7d6",
+   "checked": "2026-12-04"
+  },
+  {
+   "title": "海が好きコミュニティ 日めくりプレゼントキャンペーン",
+   "sponsor": "大海酒販株式会社",
+   "prize": "海が好き日めくりカレンダー",
+   "prize_value_yen": null,
+   "winners": 100,
+   "deadline": "2026-12-20",
+   "method": "line",
+   "requires_purchase": false,
+   "entry_url": "https://docs.google.com/forms/d/e/1FAIpQLSdWe5kdBRs0Mpk8hLso2Eq79lBkh6lqiJWCjp2IqA1d8nuaAA/viewform",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000020.000079806.html",
+   "terms_url": null,
+   "effort_min": 8,
+   "score": 72,
+   "reason": "当選100名に対して、LINEオープンチャットへの投稿が必要なので応募者がかなり絞られる。鹿児島の焼酎会社の小さな企画で知られにくい。賞品は欲しいものリスト外",
+   "steps": [
+    "LINEオープンチャット「海が好き」コミュニティに参加（https://line.me/ti/g2/pp6VYvJwY-mZ1gyj0jE1rBM2cXf5ThfElj3FdA）",
+    "好きな海の写真かエピソードを投稿",
+    "応募フォームに入力して送信"
+   ],
+   "draft": "私の好きな海は【場所】です。【いつ・誰と行ったか】に見た【景色・色・音など】が忘れられません。焼酎「海」の名前を見て、あの海を思い出しました。いつか海の見える場所で、大海酒造の焼酎をゆっくり味わってみたいです。（【】は自分の思い出に書き換えて投稿）",
+   "warnings": [
+    "20歳以上が対象",
+    "オープンチャットの表示名は本名にしない",
+    "投稿した写真・文は店頭POPなどに使われることがある（規約は応募フォーム内）"
+   ],
+   "id": "b5521895fd",
+   "checked": "2026-12-04"
+  },
+  {
+   "title": "PSEデータバンク サービスリリース記念キャンペーン",
+   "sponsor": "WS INTERNATIONAL株式会社",
+   "prize": "通常枠: Amazonギフトカード5万円分（1名）／特別枠: PlayStation 5（1名）",
+   "prize_value_yen": 50000,
+   "winners": 2,
+   "deadline": "2026-12-31",
+   "method": "instagram",
+   "requires_purchase": false,
+   "entry_url": "https://pse-data-bank.jp/prcp/",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000002.000152966.html",
+   "terms_url": "https://pse-data-bank.jp/prcp/campaign-terms-2026.html",
+   "effort_min": 6,
+   "score": 58,
+   "reason": "当選は各1名と少ないが、フォロー・いいね・保存に加えて合言葉コメントが必要で、新しい小さなアカウントのため応募者は多くないと見込める。換金性の高いAmazonギフト5万円",
+   "steps": [
+    "キャンペーンページで合言葉を確認",
+    "Instagram @pse_data_bank をフォロー",
+    "キャンペーン投稿にいいね＋保存",
+    "合言葉をコメント欄に書き込む",
+    "（PS5も狙うなら）キャンペーンページの特別枠フォームで無料会員登録→確認メールのリンクを開く"
+   ],
+   "draft": null,
+   "warnings": [
+    "当選発表は2027年1月6日、@pse_data_bank のストーリーズとDM。他アカウントからのDMは無視",
+    "特別枠の会員登録では、他のサイトと同じパスワードを使わない"
+   ],
+   "id": "c60670313b",
+   "checked": "2026-12-04"
+  },
+  {
+   "title": "アーモンド効果×mofusand すこやかにゃ毎日キャンペーン",
+   "sponsor": "江崎グリコ株式会社",
+   "prize": "mofusandコラボ オリジナルタオルキャップ",
+   "prize_value_yen": null,
+   "winners": 500,
+   "deadline": "2027-01-17",
+   "method": "receipt",
+   "requires_purchase": true,
+   "entry_url": "https://cp.glico.com/almond-2026wtr/",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000691.000001124.html",
+   "terms_url": null,
+   "effort_min": 5,
+   "score": 56,
+   "reason": "当選500名（1回目250名・2回目250名）と多く、レシート4本分が必要なので応募者が絞られる。何度でも応募できる。普段アーモンド効果を飲むならおすすめ、わざわざ買うならパス",
+   "steps": [
+    "Glicoメンバーズに会員登録",
+    "アーモンド効果200ml/PROTEINシリーズを合計4本買ったレシートを撮影",
+    "応募ページでレシート画像をアップロード"
+   ],
+   "draft": null,
+   "warnings": [
+    "要購入（対象200ml・PROTEINシリーズ4本）。1000mlと要冷蔵は対象外",
+    "2回目の締切は2027年2月28日。期間中は何度でも応募できる",
+    "レシートは捨てずに保管"
+   ],
+   "id": "53a532ff36",
+   "checked": "2026-12-04"
+  },
+  {
+   "title": "ナップルドリンク クリスマスプレゼントキャンペーン",
+   "sponsor": "エムジーファーマ株式会社（ロート製薬グループ）",
+   "prize": "特定保健用食品「ナップルドリンク」1箱10本入り",
+   "prize_value_yen": null,
+   "winners": 20,
+   "deadline": "2026-12-25",
+   "method": "instagram",
+   "requires_purchase": false,
+   "entry_url": "https://www.instagram.com/ishoseishibou_teamofficial/",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000016.000098461.html",
+   "terms_url": null,
+   "effort_min": 1,
+   "score": 55,
+   "reason": "フォロー＋いいねだけで応募者は増えやすいが、フォロワーの少ない企業プロジェクトのアカウントで20名当選。1分で終わる",
+   "steps": [
+    "Instagram @ishoseishibou_teamofficial をフォロー",
+    "キャンペーン投稿にいいね"
+   ],
+   "draft": null,
+   "warnings": [
+    "当選連絡は2027年1月中旬までに公式アカウントからDM。DMを受け取れる設定にしておく",
+    "公式以外のなりすましアカウントからの連絡に注意"
+   ],
+   "id": "71b2125e0b",
+   "checked": "2026-12-04"
+  },
+  {
+   "title": "スマイルホテル千葉勝田台 無料試泊キャンペーン",
+   "sponsor": "株式会社ホスピタリティオペレーションズ",
+   "prize": "スマイルホテル千葉勝田台の無料宿泊（1組1〜2名）",
+   "prize_value_yen": 10000,
+   "winners": 5,
+   "deadline": "2026-12-20",
+   "method": "instagram",
+   "requires_purchase": false,
+   "entry_url": "https://www.instagram.com/smilehotels/",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000140.000078364.html",
+   "terms_url": null,
+   "effort_min": 4,
+   "score": 50,
+   "reason": "5組と少ないが、フォロー＋アンケート回答が必要で、千葉の新規ホテルなので応募者は限られる。宿泊券は欲しいものに合う",
+   "steps": [
+    "Instagram @smilehotels をフォロー",
+    "キャンペーン投稿の案内からアンケートに回答"
+   ],
+   "draft": null,
+   "warnings": [
+    "宿泊は千葉県八千代市（京成線 勝田台駅）、2027年6月30日チェックインまで。行けない場所なら応募しない",
+    "試泊後にもアンケートあり",
+    "当選連絡は12月21日頃 @smilehotels のDMのみ"
+   ],
+   "id": "dbfcb5ba76",
+   "checked": "2026-12-04"
+  },
+  {
+   "title": "トーキョー・オリジナルス 2周年プレゼントキャンペーン",
+   "sponsor": "JR東日本クロスステーション（HANAGATAYA）",
+   "prize": "トーキョー・オリジナルスのお菓子詰め合わせ",
+   "prize_value_yen": null,
+   "winners": 10,
+   "deadline": "2026-12-20",
+   "method": "x",
+   "requires_purchase": false,
+   "entry_url": "https://x.com/hanagataya",
+   "source_url": "https://prtimes.jp/main/html/rd/p/000001318.000082978.html",
+   "terms_url": null,
+   "effort_min": 1,
+   "score": 48,
+   "reason": "フォロー＆リポストで応募者は多めだが、期間が11日間と短く当選10名。お菓子は欲しいものに合う",
+   "steps": [
+    "12月10日以降に X @hanagataya をフォロー",
+    "「#トーキョー・オリジナルス」のキャンペーン投稿をリポスト"
+   ],
+   "draft": null,
+   "warnings": [
+    "応募開始は2026年12月10日。それより前は投稿がない",
+    "当選連絡は公式アカウントからのDMだけ。他から来た当選DMは詐欺"
+   ],
+   "id": "aaf0901afb",
+   "checked": "2026-12-04"
+  }
+ ]
+}

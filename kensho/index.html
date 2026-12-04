@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="懸賞">
+<meta name="theme-color" content="#0f172a">
+<meta name="robots" content="noindex">
+<title>懸賞リスト</title>
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1e293b; --surface2: #263349; --border: #334155;
+    --accent: #38bdf8; --green: #4ade80; --red: #f87171; --yellow: #fbbf24;
+    --text: #f1f5f9; --muted: #94a3b8; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.6; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  header { padding: 20px 16px 8px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 20px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 12px; }
+  .tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: rgba(15,23,42,.95); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+  .tabs button { flex: 1; background: none; border: 0; color: var(--muted); padding: 12px 0; font-size: 13px; font-family: inherit; }
+  .tabs button.on { color: var(--accent); font-weight: 700; }
+  .tabs .n { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--surface2); font-size: 11px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+  .top { display: flex; gap: 12px; align-items: flex-start; }
+  .score { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 17px; border: 3px solid var(--accent); }
+  .score.hi { border-color: var(--green); color: var(--green); }
+  .score.lo { border-color: var(--muted); color: var(--muted); }
+  .title { font-weight: 700; font-size: 15px; }
+  .sponsor { color: var(--muted); font-size: 12px; }
+  .prize { margin: 10px 0 6px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--surface2); color: var(--text); }
+  .chip.warn { background: rgba(248,113,113,.15); color: var(--red); }
+  .chip.soon { background: rgba(251,191,36,.15); color: var(--yellow); }
+  .reason { color: var(--muted); font-size: 13px; margin: 6px 0; }
+  details { margin-top: 8px; font-size: 13px; }
+  summary { color: var(--accent); cursor: pointer; }
+  ol, ul { padding-left: 20px; margin: 6px 0; }
+  .draft { background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: 10px; margin: 8px 0; white-space: pre-wrap; }
+  .warnings li { color: var(--yellow); }
+  .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--border); background: var(--surface2); color: var(--text); border-radius: 10px; padding: 9px 12px; font-size: 14px; font-family: inherit; text-decoration: none; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; flex: 1; text-align: center; }
+  .btn.win { color: var(--green); } .btn.lose { color: var(--red); }
+  .btn.small { padding: 5px 10px; font-size: 12px; }
+  .filters { display: flex; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
+  .filters label { font-size: 13px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .status { font-size: 12px; font-weight: 700; }
+  .status.won { color: var(--green); } .status.lost { color: var(--red); } .status.entered { color: var(--accent); }
+  .note { color: var(--muted); font-size: 12px; margin: 12px 0; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>懸賞リスト</h1>
+  <div class="sub" id="updated">読み込み中…</div>
+</header>
+<main id="main"></main>
+<nav class="tabs" id="tabs">
+  <button data-tab="find" class="on">さがす<span class="n" id="n-find"></span></button>
+  <button data-tab="entered">応募済<span class="n" id="n-entered"></span></button>
+  <button data-tab="results">結果</button>
+  <button data-tab="stats">記録</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'kensho:v1';
+const METHOD = { web: 'Web', x: 'X', instagram: 'Instagram', line: 'LINE', receipt: 'レシート', postcard: 'はがき', app: 'アプリ', store: '店頭', other: 'その他' };
+let campaigns = [];
+let state = JSON.parse(localStorage.getItem(KEY) || '{}');
+let tab = 'find';
+let noPurchase = localStorage.getItem(KEY + ':nopurchase') === '1';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => /^https?:\/\//.test(u || '') ? u : '#';
+const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 日本時間
+const daysLeft = d => Math.round((new Date(d) - new Date(today())) / 864e5);
+const yen = n => n ? n.toLocaleString('ja-JP') + '円' : '';
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1600);
+}
+
+function setStatus(id, status) {
+  const c = campaigns.find(x => x.id === id) || state[id]?.snap;
+  if (!status) { delete state[id]; }
+  else {
+    const snap = c ? { title: c.title, sponsor: c.sponsor, prize: c.prize, prize_value_yen: c.prize_value_yen, deadline: c.deadline, entry_url: c.entry_url, warnings: c.warnings } : state[id]?.snap;
+    state[id] = { status, at: today(), snap };
+  }
+  save(); render();
+  toast({ entered: '応募済にしました', skipped: 'パスしました', won: '🎉 当選おめでとう！', lost: '落選を記録しました' }[status] || '戻しました');
+}
+
+function card(c, mode) {
+  const left = daysLeft(c.deadline);
+  const s = c.score ?? 0;
+  const st = state[c.id];
+  const chips = [
+    `<span class="chip ${left <= 3 ? 'soon' : ''}">${left < 0 ? '締切済' : left === 0 ? '今日まで' : `あと${left}日`}（${esc(c.deadline.slice(5).replace('-', '/'))}）</span>`,
+    c.method ? `<span class="chip">${esc(METHOD[c.method] || c.method)}</span>` : '',
+    c.winners ? `<span class="chip">当選${esc(c.winners)}名</span>` : '',
+    c.effort_min ? `<span class="chip">約${esc(c.effort_min)}分</span>` : '',
+    c.requires_purchase ? '<span class="chip warn">要購入</span>' : '',
+  ].join('');
+  const steps = (c.steps || []).length ? `<ol>${c.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
+  const draft = c.draft ? `<div class="draft">${esc(c.draft)}</div><button class="btn small" data-copy="${esc(c.id)}">コメント案をコピー</button>` : '';
+  const warns = (c.warnings || []).length ? `<ul class="warnings">${c.warnings.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  let actions = '';
+  if (mode === 'find') actions = `
+    <a class="btn primary" href="${esc(safeUrl(c.entry_url))}" target="_blank" rel="noopener noreferrer">応募ページを開く</a>
+    <button class="btn" data-set="entered" data-id="${esc(c.id)}">応募した</button>
+    <button class="btn" data-set="skipped" data-id="${esc(c.id)}">パス</button>`;
+  else if (mode === 'entered') actions = `
+    <button class="btn win" data-set="won" data-id="${esc(c.id)}">当選した</button>
+    <button class="btn lose" data-set="lost" data-id="${esc(c.id)}">落選</button>
+    <button class="btn small" data-set="" data-id="${esc(c.id)}">取り消す</button>`;
+  else actions = `<button class="btn small" data-set="entered" data-id="${esc(c.id)}">応募済に戻す</button>`;
+  const status = st && mode !== 'find' ? `<div class="status ${esc(st.status)}">${{ entered: '応募済', won: '当選', lost: '落選', skipped: 'パス' }[st.status]}（${esc(st.at)}）</div>` : '';
+  return `<div class="card">
+    <div class="top">
+      ${c.score != null ? `<div class="score ${s >= 70 ? 'hi' : s < 50 ? 'lo' : ''}">${esc(s)}</div>` : ''}
+      <div><div class="title">${esc(c.title)}</div><div class="sponsor">${esc(c.sponsor)}</div>${status}</div>
+    </div>
+    <div class="prize">🎁 ${esc(c.prize)}${c.prize_value_yen ? `（${yen(c.prize_value_yen)}相当）` : ''}</div>
+    <div class="chips">${chips}</div>
+    ${c.reason ? `<div class="reason">${esc(c.reason)}</div>` : ''}
+    ${mode === 'find' && (steps || draft || warns) ? `<details ${c.draft ? 'open' : ''}><summary>応募の手順と注意</summary>${steps}${draft}${warns}
+      ${c.source_url ? `<div class="note"><a href="${esc(safeUrl(c.source_url))}" target="_blank" rel="noopener noreferrer" style="color:var(--muted)">告知ページ</a>${c.terms_url ? ` ・ <a href="${esc(safeUrl(c.terms_url))}" target="_blank" rel="noopener noreferrer" style="color:var(--muted)">応募規約</a>` : ''}</div>` : ''}</details>` : (mode === 'entered' ? warns : '')}
+    <div class="actions">${actions}</div>
+  </div>`;
+}
+
+function byStatus(status) {
+  return Object.entries(state).filter(([, v]) => v.status === status)
+    .map(([id, v]) => ({ ...(v.snap || {}), ...(campaigns.find(c => c.id === id) || {}), id }));
+}
+
+function render() {
+  const t = today();
+  const open = campaigns.filter(c => !state[c.id] && c.deadline >= t && !(noPurchase && c.requires_purchase));
+  const entered = byStatus('entered').sort((a, b) => (a.deadline || '').localeCompare(b.deadline || ''));
+  document.getElementById('n-find').textContent = open.length;
+  document.getElementById('n-entered').textContent = entered.length;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const m = document.getElementById('main');
+
+  if (tab === 'find') {
+    m.innerHTML = `<div class="filters"><label><input type="checkbox" id="nopurchase" ${noPurchase ? 'checked' : ''}> 購入が必要なものを隠す</label></div>` +
+      (open.length ? open.map(c => card(c, 'find')).join('') : '<div class="empty">今は新しい懸賞がありません。<br>Claude が毎日探して追加します。</div>');
+  } else if (tab === 'entered') {
+    m.innerHTML = entered.length ? '<div class="note">当選の連絡は、公式アカウントからの DM・メール・賞品の発送で来ます。お金や口座・カード番号を求める「当選連絡」は詐欺です。</div>' + entered.map(c => card(c, 'entered')).join('') : '<div class="empty">応募済の懸賞はまだありません。</div>';
+  } else if (tab === 'results') {
+    const res = [...byStatus('won'), ...byStatus('lost')].sort((a, b) => (state[b.id].at).localeCompare(state[a.id].at));
+    m.innerHTML = res.length ? res.map(c => card(c, 'results')).join('') : '<div class="empty">結果はまだありません。<br>応募済タブで「当選した」「落選」を押すとここに並びます。</div>';
+  } else {
+    const all = Object.values(state);
+    const n = s => all.filter(v => v.status === s).length;
+    const won = n('won'), lost = n('lost'), entered = n('entered') + won + lost;
+    const value = byStatus('won').reduce((a, c) => a + (c.prize_value_yen || 0), 0);
+    m.innerHTML = `<div class="stats">
+        <div class="stat"><b>${entered}</b><span>応募した数</span></div>
+        <div class="stat"><b>${won}</b><span>当選</span></div>
+        <div class="stat"><b>${won + lost ? Math.round(won / (won + lost) * 100) + '%' : '—'}</b><span>当選率（結果が出た分）</span></div>
+        <div class="stat"><b>${value ? yen(value) : '—'}</b><span>当選した賞品の金額（分かる分）</span></div>
+      </div>
+      <div class="note">記録はこの端末のブラウザにだけ保存されています。機種変更の前に書き出してください。</div>
+      <div class="actions"><button class="btn" id="export">記録を書き出す</button><button class="btn" id="import">記録を読み込む</button></div>`;
+  }
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab = b.dataset.tab; render(); window.scrollTo(0, 0);
+});
+
+document.getElementById('main').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.id !== undefined && b.dataset.set !== undefined) return setStatus(b.dataset.id, b.dataset.set);
+  if (b.dataset.copy) {
+    const c = campaigns.find(x => x.id === b.dataset.copy);
+    try { await navigator.clipboard.writeText(c.draft); toast('コピーしました'); } catch { toast('コピーできませんでした'); }
+  }
+  if (b.id === 'export') {
+    const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `kensho-${today()}.json` });
+    a.click();
+  }
+  if (b.id === 'import') {
+    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/json' });
+    inp.onchange = async () => {
+      try { state = { ...state, ...JSON.parse(await inp.files[0].text()) }; save(); render(); toast('読み込みました'); }
+      catch { toast('読み込めませんでした'); }
+    };
+    inp.click();
+  }
+});
+
+document.getElementById('main').addEventListener('change', e => {
+  if (e.target.id === 'nopurchase') { noPurchase = e.target.checked; localStorage.setItem(KEY + ':nopurchase', noPurchase ? '1' : '0'); render(); }
+});
+
+fetch('campaigns.json?' + Date.now()).then(r => r.json()).then(d => {
+  campaigns = d.campaigns || [];
+  document.getElementById('updated').textContent = `Claude が選んだ懸賞 ・ 更新 ${(d.updated || '').replace('T', ' ').slice(0, 16)}`;
+  render();
+}).catch(() => {
+  document.getElementById('updated').textContent = '一覧を読み込めませんでした';
+  render();
+});
+</script>
+</body>
+</html>
