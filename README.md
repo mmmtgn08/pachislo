@@ -44,6 +44,7 @@ node scripts/render.mjs topics/gravity.json --tts dummy --out out/test.mp4
 - 未審査の Google Cloud プロジェクトから投稿した動画は「非公開」に固定されます。自動で公開するには YouTube API の監査申請が必要です
 - 概要欄に「VOICEVOX:青山龍星」のクレジットを自動記載しています
 - BGM は毎回プログラムで合成しています（動画ごとにテンポ・コード進行・音色が変わる）。音量はリポジトリ変数ではなく `BGM_VOLUME`（既定 0.15）で調整できます
+- 懸賞の自動収集は [`kensho/README.md`](kensho/README.md)（Claude が毎日懸賞を探して当たりやすい順に並べる）
 - `index.html`（スロット収支アプリ）と `privacy.html`（OAuth 用プライバシーポリシー）は GitHub Pages で公開しています
 
 ---
