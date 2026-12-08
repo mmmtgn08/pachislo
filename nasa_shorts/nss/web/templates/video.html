@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row" style="justify-content:space-between">
+  <h1>{{ v.title or v.id }}</h1>
+  <span class="badge {{ {'awaiting_approval':'b-blue','approved':'b-ok','uploaded':'b-ok','qc_failed':'b-bad','failed':'b-bad'}.get(v.status,'') }}">{{ STATUS_JA.get(v.status, v.status) }}</span>
+</div>
+<div class="grid" style="grid-template-columns:380px 1fr">
+  <div>
+    {% if v.video_path %}<video src="/media/{{ v.id }}.mp4" controls width="360" poster="/poster/{{ v.id }}.jpg"></video>{% else %}<div class="card muted">動画ファイルはありません</div>{% endif %}
+    <div class="card" style="margin-top:12px">
+      <h2>操作</h2>
+      <form method="post" action="/videos/{{ v.id }}/action" class="row">
+        {% if v.status == 'awaiting_approval' %}<button class="btn primary" name="act" value="approve">承認する</button>{% endif %}
+        {% if v.status == 'approved' %}<button class="btn primary" name="act" value="upload_now" onclick="return confirm('今すぐ投稿しますか？')">今すぐ投稿</button>{% endif %}
+        {% if not v.youtube_id %}<button class="btn" name="act" value="regenerate">作り直す</button>
+        <button class="btn danger" name="act" value="reject">却下</button>{% endif %}
+      </form>
+      <p class="small muted">承認すると、自動投稿がONのとき次の投稿枠で投稿されます。公開投稿がOFFの間は非公開で投稿されます。</p>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>基本情報</h2>
+      <table class="kv">
+        <tr><td>管理ID</td><td>{{ v.id }}</td></tr>
+        <tr><td>長さ</td><td>{{ '%.1f' % v.duration if v.duration else '—' }} 秒</td></tr>
+        <tr><td>台本の作成方式</td><td>{{ v.script_engine }}</td></tr>
+        <tr><td>YouTube</td><td>{% if v.youtube_id %}<a target="_blank" href="https://youtube.com/shorts/{{ v.youtube_id }}">{{ v.youtube_id }}</a>（{{ v.privacy }}・{{ v.scheduled_at|jst }}）{% else %}未投稿{% endif %}</td></tr>
+        {% if stat %}<tr><td>再生回数</td><td>{{ stat.views|num }}（平均視聴率 {{ ('%.0f%%' % stat.avg_view_percentage) if stat.avg_view_percentage is not none else '取得不可' }}・高評価 {{ stat.likes|num }}・登録者増 {{ stat.subscribers_gained|num }}）</td></tr>{% endif %}
+        {% if v.error %}<tr><td>エラー</td><td style="color:#ff9a9a">{{ v.error }}</td></tr>{% endif %}
+      </table>
+    </div>
+    {% if qc %}
+    <div class="card" style="margin-top:12px">
+      <h2>品質審査 {{ '合格' if qc.passed else '不合格' }}</h2>
+      <table>{% for c in qc.checks %}
+        <tr><td>{{ c.name }}</td><td><span class="badge {{ 'b-ok' if c.ok else ('b-warn' if c.level=='warn' else 'b-bad') }}">{{ 'OK' if c.ok else 'NG' }}</span></td><td class="small">{{ c.detail }}</td></tr>
+      {% endfor %}</table>
+    </div>
+    {% endif %}
+    {% if script %}
+    <div class="card" style="margin-top:12px">
+      <h2>台本と根拠</h2>
+      <table>{% for s in script.segments %}
+        <tr><td class="small muted" style="width:70px">{{ {'hook':'導入','bridge':'疑問','explain':'解説','twist':'意外な事実','ending':'締め'}.get(s.role, s.role) }}</td>
+          <td>{{ s.text }}{% if s.fact %}<div class="small muted">根拠:「{{ s.fact.evidence }}」 <a href="{{ s.fact.source }}" target="_blank">出典</a></div>{% endif %}</td></tr>
+      {% endfor %}</table>
+    </div>
+    {% endif %}
+    <div class="card" style="margin-top:12px">
+      <h2>使用素材と利用条件</h2>
+      <table>{% for a in used %}
+        <tr><td><a href="{{ a.page_url }}" target="_blank">{{ a.title }}</a><div class="small muted">{{ a.creator }}・{{ a.visual_kind }}</div></td>
+          <td><span class="badge {{ 'b-ok' if a.license_status=='approved' else 'b-bad' }}">{{ LICENSE_JA[a.license_status] }}</span><div class="small muted">{{ a.license_reason }}</div></td></tr>
+      {% endfor %}</table>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>タイトル・説明欄</h2>
+      <form method="post" action="/videos/{{ v.id }}/action">
+        <label>タイトル</label><input name="title" value="{{ v.title or '' }}" style="width:100%" maxlength="100">
+        <label>説明欄（「管理ID」の行は二重投稿防止に使うので消さないでください）</label><textarea name="description">{{ v.description or '' }}</textarea>
+        <div class="small muted">タグ: {{ tags|join(', ') }}</div>
+        {% if not v.youtube_id %}<button class="btn" name="act" value="edit_meta" style="margin-top:8px">保存</button>{% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

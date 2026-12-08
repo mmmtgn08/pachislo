@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>ログ</h1>
+<div class="row" style="margin-bottom:14px">
+  <a class="btn {{ 'primary' if not level }}" href="/logs">すべて</a>
+  <a class="btn {{ 'primary' if level=='error' }}" href="/logs?level=error">エラー</a>
+  <a class="btn {{ 'primary' if level=='warn' }}" href="/logs?level=warn">警告</a>
+</div>
+<div class="card">
+<table>
+  <tr><th>日時</th><th>種類</th><th>段階</th><th>内容</th></tr>
+  {% for e in events %}
+  <tr><td class="small" style="white-space:nowrap">{{ e.at|jst }}</td>
+    <td><span class="badge {{ 'b-bad' if e.level=='error' else ('b-warn' if e.level=='warn' else '') }}">{{ e.level }}</span></td>
+    <td class="small">{{ e.stage }}</td>
+    <td class="small" style="white-space:pre-wrap">{{ e.message }}{% if e.video_id %} <a href="/videos/{{ e.video_id }}">→動画</a>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">ログはありません</td></tr>{% endfor %}
+</table>
+<p class="small muted">詳しいログは data/logs/nss.log にあります（認証情報は自動で伏せ字になります）。</p>
+</div>
+{% endblock %}

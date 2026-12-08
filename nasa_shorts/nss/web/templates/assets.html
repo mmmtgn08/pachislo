@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>素材・権利の確認</h1>
+<div class="row" style="margin-bottom:14px">
+  {% for k in ['pending','approved','rejected'] %}
+  <a class="btn {{ 'primary' if status == k }}" href="/assets?status={{ k }}">{{ LICENSE_JA[k] }}（{{ counts.get(k, 0) }}）</a>
+  {% endfor %}
+</div>
+<div class="card">
+  {% if status == 'pending' %}<p class="small muted">自動で権利を確認できなかった素材です。出典ページを開き、著作権表示・第三者のクレジット・人物の写り込み・NASAロゴがないことを確認できた場合のみ、確認内容を書いて承認してください。迷う場合は除外してください。</p>{% endif %}
+  <table>
+    <tr><th>素材</th><th>判定理由</th><th></th></tr>
+    {% for a in rows %}
+    <tr>
+      <td><a href="{{ a.page_url }}" target="_blank">{{ a.title }}</a>
+        <div class="small muted">{{ a.media_type }}・{{ a.creator }}・{{ a.width or '?' }}x{{ a.height or '?' }}・使用 {{ a.use_count }} 回・{{ a.visual_kind }}</div></td>
+      <td class="small">{{ a.license_reason }}</td>
+      <td style="min-width:260px">
+        <form method="post" action="/assets/action" class="row">
+          <input type="hidden" name="id" value="{{ a.id }}"><input type="hidden" name="back" value="{{ status }}">
+          <input name="note" placeholder="確認内容（承認時は必須）" style="width:170px">
+          {% if status != 'approved' %}<button class="btn" name="act" value="approve">承認</button>{% endif %}
+          {% if status != 'rejected' %}<button class="btn danger" name="act" value="reject">除外</button>{% endif %}
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="3" class="muted">該当なし</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+# 実行データ・認証情報（絶対にコミットしない）
+data/
+*.lock
+client_secret*.json
+token.json
+.venv/
+__pycache__/
+*.pyc

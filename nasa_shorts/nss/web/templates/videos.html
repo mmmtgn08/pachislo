@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>動画</h1>
+<div class="row" style="margin-bottom:14px">
+  <a class="btn {{ 'primary' if not status }}" href="/videos">すべて</a>
+  {% for k in ['awaiting_approval','approved','uploaded','qc_failed','failed','rejected'] %}
+  <a class="btn {{ 'primary' if status == k }}" href="/videos?status={{ k }}">{{ STATUS_JA[k] }}</a>
+  {% endfor %}
+</div>
+<div class="card">
+<table>
+  <tr><th></th><th>タイトル / テーマ</th><th>状態</th><th class="n">長さ</th><th>作成</th><th>投稿</th></tr>
+  {% for v in vids %}
+  <tr>
+    <td style="width:62px">{% if v.thumb_path %}<img src="/poster/{{ v.id }}.jpg" width="54" style="border-radius:6px">{% endif %}</td>
+    <td><a href="/videos/{{ v.id }}">{{ v.title or '（タイトル未生成）' }}</a><div class="small muted">{{ topics.get(v.topic_id, v.topic_id) }}・{{ v.script_engine or '' }}</div>
+      {% if v.error %}<div class="small" style="color:#ff9a9a">{{ v.error[:140] }}</div>{% endif %}</td>
+    <td><span class="badge {{ {'awaiting_approval':'b-blue','approved':'b-ok','uploaded':'b-ok','qc_failed':'b-bad','failed':'b-bad'}.get(v.status,'') }}">{{ STATUS_JA.get(v.status, v.status) }}</span></td>
+    <td class="n">{{ '%.1f' % v.duration if v.duration else '—' }}秒</td>
+    <td class="small">{{ v.created_at|jst }}</td>
+    <td class="small">{% if v.youtube_id %}<a href="https://youtube.com/shorts/{{ v.youtube_id }}" target="_blank">{{ v.youtube_id }}</a><div class="muted">{{ v.privacy }}</div>{% else %}—{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">該当する動画はありません</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

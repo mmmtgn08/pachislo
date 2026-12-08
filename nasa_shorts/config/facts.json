@@ -1,0 +1,1102 @@
+{
+ "_comment": "検証済み事実バンク。各 fact の evidence は source のページ本文にそのまま含まれる英文。factcheck が実際にページを取得して照合し、見つからない事実は台本に使わない。ja の数値は evidence の数値（または allow_numbers）と一致しなければならない。",
+ "topics": [
+  {
+   "id": "sun_size",
+   "category": "太陽",
+   "theme": "太陽・太陽フレア",
+   "name": "太陽の本当の大きさ",
+   "queries": [
+    "sun solar dynamics observatory",
+    "SDO sun ultraviolet",
+    "sun full disk"
+   ],
+   "keywords": [
+    "sun",
+    "solar",
+    "sdo"
+   ],
+   "hooks": [
+    "地球が、130万個。",
+    "太陽の大きさ、想像できますか？",
+    "これが太陽の素顔です。"
+   ],
+   "title_candidates": [
+    "太陽には地球が約130万個入る。",
+    "太陽に地球は何個入る？",
+    "太陽の表面、近くで見るとこうなる。"
+   ],
+   "facts": [
+    {
+     "ja": "太陽の直径は、地球のおよそ100倍。",
+     "evidence": "The Sun is about 100 times wider than Earth",
+     "source": "https://science.nasa.gov/sun/facts/",
+     "overlay": {
+      "type": "compare",
+      "a": "地球",
+      "b": "太陽",
+      "ratio": 100
+     },
+     "emphasis": [
+      "100倍"
+     ]
+    },
+    {
+     "ja": "体積で比べると、太陽の中には地球が約130万個も入ります。",
+     "evidence": "it would take 1.3 million Earths to fill the Sun's volume",
+     "source": "https://science.nasa.gov/sun/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "130万個",
+      "label": "太陽に入る地球の数"
+     },
+     "emphasis": [
+      "130万個"
+     ]
+    },
+    {
+     "ja": "太陽系全体の質量のうち、99.8%を太陽ひとつが占めています。",
+     "evidence": "accounts for 99.8% of our solar system's mass",
+     "source": "https://science.nasa.gov/sun/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "99.8%",
+      "label": "太陽系の質量に占める割合"
+     },
+     "emphasis": [
+      "99.8%"
+     ]
+    },
+    {
+     "ja": "中心の温度は約1500万度。この熱で、核融合が起き続けています。",
+     "evidence": "15 million degrees Celsius",
+     "source": "https://science.nasa.gov/sun/facts/",
+     "emphasis": [
+      "1500万度",
+      "核融合"
+     ]
+    },
+    {
+     "ja": "それでも宇宙には、太陽よりはるかに大きな星がたくさんあります。",
+     "evidence": "Many stars are much larger",
+     "source": "https://science.nasa.gov/sun/facts/",
+     "emphasis": [
+      "はるかに大きな星"
+     ]
+    }
+   ],
+   "endings": [
+    "毎日浴びている光は、この巨大な核融合炉から届いています。",
+    "当たり前に見ている太陽は、実はとんでもない存在なんです。"
+   ]
+  },
+  {
+   "id": "sun_light_8min",
+   "category": "太陽",
+   "theme": "もしもシリーズ",
+   "name": "もしも太陽が突然消えたら",
+   "queries": [
+    "sun SDO",
+    "solar dynamics observatory sun",
+    "earth from space sunrise"
+   ],
+   "keywords": [
+    "sun",
+    "solar",
+    "sdo"
+   ],
+   "hooks": [
+    "もしも太陽が、今この瞬間に消えたら？",
+    "あなたが見ている太陽は、過去の姿です。"
+   ],
+   "title_candidates": [
+    "もしも太陽が突然消えたら？",
+    "今見ている太陽は8分前の姿。"
+   ],
+   "facts": [
+    {
+     "ja": "太陽から地球までの距離は、およそ1億5000万キロ。",
+     "evidence": "150 million kilometers",
+     "source": "https://science.nasa.gov/sun/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "1億5000万km",
+      "label": "太陽と地球の距離"
+     },
+     "emphasis": [
+      "1億5000万キロ"
+     ]
+    },
+    {
+     "ja": "その距離を、太陽の光は約8分かけて進んできます。",
+     "evidence": "One Way Light Time to Sun 8.350022 minutes",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "約8分",
+      "label": "光が地球に届くまで"
+     },
+     "emphasis": [
+      "約8分"
+     ]
+    },
+    {
+     "ja": "つまり私たちが見ている太陽は、約8分前の姿なんです。",
+     "evidence": "One Way Light Time to Sun 8.350022 minutes",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "emphasis": [
+      "約8分前"
+     ]
+    },
+    {
+     "ja": "もっと遠い土星では、光が届くまでに80分もかかります。",
+     "evidence": "it takes sunlight 80 minutes to travel from the Sun to Saturn",
+     "source": "https://science.nasa.gov/saturn/facts/",
+     "emphasis": [
+      "80分"
+     ]
+    },
+    {
+     "ja": "だから太陽が突然消えても、地球の空はしばらく明るいままです。",
+     "evidence": "One Way Light Time to Sun 8.350022 minutes",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "emphasis": [
+      "明るいまま"
+     ]
+    }
+   ],
+   "endings": [
+    "空に見える光は、すべて少しだけ過去から届いているのです。",
+    "夜空の星ほど遠ければ、その差はもっと大きくなります。"
+   ]
+  },
+  {
+   "id": "solar_flare",
+   "category": "太陽",
+   "theme": "太陽・太陽フレア",
+   "name": "太陽フレアの正体",
+   "queries": [
+    "solar flare SDO",
+    "coronal mass ejection",
+    "solar flare"
+   ],
+   "keywords": [
+    "flare",
+    "solar",
+    "sun",
+    "coronal"
+   ],
+   "hooks": [
+    "太陽の表面で、突然の閃光。",
+    "太陽が爆発する瞬間、見たことありますか？"
+   ],
+   "title_candidates": [
+    "太陽フレアの瞬間をとらえた映像",
+    "NASAが撮影した太陽の爆発"
+   ],
+   "facts": [
+    {
+     "ja": "太陽フレアとは、太陽の表面で起きる強烈な光と放射の爆発です。",
+     "evidence": "A solar flare is an intense burst of radiation, or light, on the Sun",
+     "source": "https://science.nasa.gov/sun/solar-storms-and-flares/",
+     "emphasis": [
+      "強烈な光"
+     ]
+    },
+    {
+     "ja": "その光はX線やガンマ線、電波まで、あらゆる波長に及びます。",
+     "evidence": "These flashes span the electromagnetic spectrum",
+     "source": "https://science.nasa.gov/sun/solar-storms-and-flares/",
+     "emphasis": [
+      "X線",
+      "ガンマ線"
+     ]
+    },
+    {
+     "ja": "ねじれた磁力線がちぎれてつながり直すとき、膨大なエネルギーが解放されます。",
+     "evidence": "releasing large amounts of energy",
+     "source": "https://science.nasa.gov/sun/solar-storms-and-flares/",
+     "emphasis": [
+      "膨大なエネルギー"
+     ]
+    },
+    {
+     "ja": "こうした太陽の活動は、約11年の周期で強まったり弱まったりします。",
+     "evidence": "11-year cycle of activity",
+     "source": "https://science.nasa.gov/sun/solar-storms-and-flares/",
+     "overlay": {
+      "type": "number",
+      "value": "約11年",
+      "label": "太陽活動の周期"
+     },
+     "emphasis": [
+      "約11年"
+     ]
+    },
+    {
+     "ja": "太陽の噴火は、遠く離れた地球やその技術にも影響を与えることがあります。",
+     "evidence": "Eruptions on the Sun can affect us here on Earth",
+     "source": "https://science.nasa.gov/sun/solar-storms-and-flares/",
+     "emphasis": [
+      "地球"
+     ]
+    }
+   ],
+   "endings": [
+    "穏やかに見える太陽も、実はずっと荒れ続けているのです。",
+    "オーロラも、この太陽の活動とつながっています。"
+   ]
+  },
+  {
+   "id": "jupiter_storm",
+   "category": "木星",
+   "theme": "惑星",
+   "name": "木星の巨大な嵐",
+   "queries": [
+    "jupiter great red spot",
+    "juno jupiter",
+    "jupiter storm"
+   ],
+   "keywords": [
+    "jupiter",
+    "juno",
+    "red spot"
+   ],
+   "hooks": [
+    "地球より大きな嵐が、何百年も続いている。",
+    "この赤い渦、ただの模様じゃありません。"
+   ],
+   "title_candidates": [
+    "木星の巨大な嵐が消えない理由",
+    "地球より大きい嵐、知ってますか？"
+   ],
+   "facts": [
+    {
+     "ja": "木星の大赤斑は、地球よりも大きな巨大な嵐です。",
+     "evidence": "Great Red Spot is a giant storm bigger than Earth",
+     "source": "https://science.nasa.gov/jupiter/facts/",
+     "emphasis": [
+      "大赤斑",
+      "地球よりも大きな"
+     ]
+    },
+    {
+     "ja": "この嵐は、何百年ものあいだ吹き荒れ続けています。",
+     "evidence": "has raged for hundreds of years",
+     "source": "https://science.nasa.gov/jupiter/facts/",
+     "emphasis": [
+      "何百年"
+     ]
+    },
+    {
+     "ja": "木星には固い地面がなく、嵐を弱めるものがほとんどありません。",
+     "evidence": "With no solid surface to slow them down",
+     "source": "https://science.nasa.gov/jupiter/facts/",
+     "emphasis": [
+      "固い地面がなく"
+     ]
+    },
+    {
+     "ja": "しかも木星は、わずか約10時間で1回転するほどの高速回転。",
+     "evidence": "spinning once every 10 hours",
+     "source": "https://science.nasa.gov/jupiter/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "約10時間",
+      "label": "木星の1日"
+     },
+     "emphasis": [
+      "約10時間"
+     ]
+    },
+    {
+     "ja": "木星の幅は地球の11倍。中が空洞なら、地球が1000個入ります。",
+     "evidence": "1,000 Earths could fit inside",
+     "source": "https://science.nasa.gov/jupiter/facts/",
+     "overlay": {
+      "type": "compare",
+      "a": "地球",
+      "b": "木星",
+      "ratio": 11
+     },
+     "emphasis": [
+      "11倍",
+      "1000個"
+     ],
+     "allow_numbers": {
+      "11": "Jupiter is 11 times wider than Earth（同ページ）"
+     }
+    }
+   ],
+   "endings": [
+    "太陽系最大の惑星では、嵐のスケールも桁違いなのです。",
+    "その渦の下で何が起きているのか、今も探査が続いています。"
+   ]
+  },
+  {
+   "id": "saturn_float",
+   "category": "土星",
+   "theme": "惑星",
+   "name": "水に浮く惑星・土星",
+   "queries": [
+    "saturn cassini",
+    "saturn rings cassini",
+    "saturn"
+   ],
+   "keywords": [
+    "saturn",
+    "cassini"
+   ],
+   "hooks": [
+    "巨大なお風呂があれば、土星は浮きます。",
+    "この惑星、水より軽いんです。"
+   ],
+   "title_candidates": [
+    "土星は水に浮く。本当です。",
+    "NASAが撮影した土星の本当の姿"
+   ],
+   "facts": [
+    {
+     "ja": "土星は、平均の密度が水より小さい、太陽系でただひとつの惑星です。",
+     "evidence": "only planet in our solar system with an average density that is less than water",
+     "source": "https://science.nasa.gov/saturn/facts/",
+     "emphasis": [
+      "水より小さい"
+     ]
+    },
+    {
+     "ja": "もし入るほど大きなお風呂があれば、土星は浮かぶ計算になります。",
+     "evidence": "could float in a bathtub if such a colossal thing existed",
+     "source": "https://science.nasa.gov/saturn/facts/",
+     "emphasis": [
+      "浮かぶ"
+     ]
+    },
+    {
+     "ja": "それほど大きいのに、土星の1日はわずか10.7時間。",
+     "evidence": "One day on Saturn takes only 10.7 hours",
+     "source": "https://science.nasa.gov/saturn/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "10.7時間",
+      "label": "土星の1日"
+     },
+     "emphasis": [
+      "10.7時間"
+     ]
+    },
+    {
+     "ja": "一方で、太陽を1周するには地球の約29.4年かかります。",
+     "evidence": "about 29.4 Earth years",
+     "source": "https://science.nasa.gov/saturn/facts/",
+     "emphasis": [
+      "約29.4年"
+     ]
+    },
+    {
+     "ja": "衛星のエンケラドスやタイタンは内部に海を持ち、生命の可能性も考えられています。",
+     "evidence": "Satellites like Enceladus and Titan, home to internal oceans, could possibly support life",
+     "source": "https://science.nasa.gov/saturn/facts/",
+     "emphasis": [
+      "内部に海",
+      "生命"
+     ]
+    }
+   ],
+   "endings": [
+    "あの美しい輪の惑星は、驚くほど軽いのです。",
+    "見た目の美しさの裏に、意外な性質が隠れています。"
+   ]
+  },
+  {
+   "id": "mars_red",
+   "category": "火星",
+   "theme": "惑星",
+   "name": "火星が赤い理由",
+   "queries": [
+    "mars surface",
+    "mars perseverance",
+    "mars curiosity panorama",
+    "olympus mons"
+   ],
+   "keywords": [
+    "mars",
+    "martian",
+    "perseverance",
+    "curiosity"
+   ],
+   "hooks": [
+    "火星が赤いのは、サビのせいです。",
+    "NASAが撮った火星、こんな景色です。"
+   ],
+   "title_candidates": [
+    "火星が赤い本当の理由",
+    "NASAが撮影した火星の本当の姿"
+   ],
+   "facts": [
+    {
+     "ja": "火星の土に含まれる鉄の鉱物が酸化、つまりサビることで、地表が赤く見えています。",
+     "evidence": "iron minerals in the Martian dirt oxidize, or rust, causing the surface to look red",
+     "source": "https://science.nasa.gov/mars/facts/",
+     "emphasis": [
+      "サビる",
+      "赤く"
+     ]
+    },
+    {
+     "ja": "そんな火星には、太陽系で最大の火山、オリンポス山があります。",
+     "evidence": "Mars is home to the largest volcano in the solar system, Olympus Mons",
+     "source": "https://science.nasa.gov/mars/facts/",
+     "emphasis": [
+      "太陽系で最大の火山"
+     ]
+    },
+    {
+     "ja": "高さは40キロ以上。エベレストの8848メートルをはるかに超えます。",
+     "evidence": "Olympus Mons stands more than 25 miles (that's more than 132,000 feet, or 40 kilometers)",
+     "source": "https://science.nasa.gov/mars/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "40km以上",
+      "label": "オリンポス山の高さ"
+     },
+     "emphasis": [
+      "40キロ以上"
+     ],
+     "allow_numbers": {
+      "8848": "Mount Everest, which rises 29,029 feet, or 8,848 meters（同ページ）"
+     }
+    },
+    {
+     "ja": "火星はかつて、今よりずっと湿っていて暖かかった証拠が見つかっています。",
+     "evidence": "evidence that Mars was much wetter and warmer",
+     "source": "https://science.nasa.gov/mars/facts/",
+     "emphasis": [
+      "湿っていて暖かかった"
+     ]
+    },
+    {
+     "ja": "火星の2つの小さな月、フォボスとダイモスは、ジャガイモのような形をしています。",
+     "evidence": "They're potato-shaped because they have too little mass for gravity to make them spherical",
+     "source": "https://science.nasa.gov/mars/facts/",
+     "emphasis": [
+      "ジャガイモ"
+     ],
+     "allow_numbers": {
+      "2": "Mars has two small moons, Phobos and Deimos（同ページ）"
+     }
+    }
+   ],
+   "endings": [
+    "赤い大地には、水があった時代の痕跡が残されています。",
+    "探査車は今も、その痕跡を探し続けています。"
+   ]
+  },
+  {
+   "id": "moon_away",
+   "category": "月",
+   "theme": "月",
+   "name": "月は地球から離れている",
+   "queries": [
+    "moon lunar reconnaissance orbiter",
+    "full moon",
+    "lunar surface apollo"
+   ],
+   "keywords": [
+    "moon",
+    "lunar"
+   ],
+   "hooks": [
+    "月は、毎年少しずつ地球から離れています。",
+    "月の裏側、地球からは絶対に見えません。"
+   ],
+   "title_candidates": [
+    "月は毎年遠ざかっている",
+    "月の裏側が見えない理由"
+   ],
+   "facts": [
+    {
+     "ja": "地球と月の平均距離は、約38万4400キロ。",
+     "evidence": "384,400 kilometers",
+     "source": "https://science.nasa.gov/moon/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "38万4400km",
+      "label": "地球と月の平均距離"
+     },
+     "emphasis": [
+      "38万4400キロ"
+     ]
+    },
+    {
+     "ja": "そのあいだに、地球サイズの惑星が30個も並べられます。",
+     "evidence": "30 Earth-sized planets could fit in between Earth and the Moon",
+     "source": "https://science.nasa.gov/moon/facts/",
+     "emphasis": [
+      "30個"
+     ]
+    },
+    {
+     "ja": "そして月は、毎年約2.5センチずつ地球から遠ざかっています。",
+     "evidence": "getting about an inch farther away each year",
+     "source": "https://science.nasa.gov/moon/facts/",
+     "emphasis": [
+      "約2.5センチ"
+     ],
+     "allow_numbers": {
+      "2.5": "1インチ＝約2.54センチの換算"
+     }
+    },
+    {
+     "ja": "月は自転と公転の周期が同じため、地球からはいつも同じ面しか見えません。",
+     "evidence": "we only see one side of the Moon",
+     "source": "https://science.nasa.gov/moon/facts/",
+     "emphasis": [
+      "同じ面"
+     ]
+    },
+    {
+     "ja": "人類が月の裏側を初めて見たのは、1959年の探査機によってでした。",
+     "evidence": "Humans didn't see the lunar far side until a Soviet spacecraft flew past in 1959",
+     "source": "https://science.nasa.gov/moon/facts/",
+     "emphasis": [
+      "1959年"
+     ]
+    }
+   ],
+   "endings": [
+    "見慣れた月にも、まだ知られていない顔があるのです。",
+    "いつも同じ顔を向けている月は、少しずつ私たちから離れていきます。"
+   ]
+  },
+  {
+   "id": "venus_day",
+   "category": "金星",
+   "theme": "惑星",
+   "name": "1日が1年より長い金星",
+   "queries": [
+    "venus magellan",
+    "venus surface",
+    "venus"
+   ],
+   "keywords": [
+    "venus"
+   ],
+   "hooks": [
+    "1日が、1年より長い惑星。",
+    "太陽が西から昇る星があります。"
+   ],
+   "title_candidates": [
+    "1日が1年より長い惑星",
+    "太陽が西から昇る惑星、金星"
+   ],
+   "facts": [
+    {
+     "ja": "金星の1日は、地球の243日分。",
+     "evidence": "your \"day\" would be 243 Earth days long",
+     "source": "https://science.nasa.gov/venus/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "243日",
+      "label": "金星の1日（自転）"
+     },
+     "emphasis": [
+      "243日"
+     ]
+    },
+    {
+     "ja": "ところが太陽を1周する1年は、たった225日です。",
+     "evidence": "which takes only 225 Earth days",
+     "source": "https://science.nasa.gov/venus/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "225日",
+      "label": "金星の1年（公転）"
+     },
+     "emphasis": [
+      "225日"
+     ]
+    },
+    {
+     "ja": "さらに金星は逆向きに自転しているため、太陽は西から昇り、東に沈みます。",
+     "evidence": "the Sun would rise in the west and set in the east",
+     "source": "https://science.nasa.gov/venus/facts/",
+     "emphasis": [
+      "西から昇り"
+     ]
+    },
+    {
+     "ja": "分厚い大気が熱を閉じ込め、地表は約467度。鉛が溶けるほどの高温です。",
+     "evidence": "hot enough to melt lead",
+     "source": "https://science.nasa.gov/venus/facts/",
+     "emphasis": [
+      "約467度",
+      "鉛が溶ける"
+     ],
+     "allow_numbers": {
+      "467": "about 872 degrees Fahrenheit (467 Celsius)（同ページ）"
+     }
+    },
+    {
+     "ja": "地表の気圧は、地球の海面のおよそ93倍にもなります。",
+     "evidence": "about 93 times what it is at sea level on Earth",
+     "source": "https://science.nasa.gov/venus/facts/",
+     "emphasis": [
+      "93倍"
+     ]
+    }
+   ],
+   "endings": [
+    "地球の双子とも呼ばれる星は、まったく違う世界でした。",
+    "もし金星に立てたなら、時間の感覚はすっかり狂ってしまうでしょう。"
+   ]
+  },
+  {
+   "id": "black_hole_basics",
+   "category": "ブラックホール",
+   "theme": "ブラックホール",
+   "name": "ブラックホールの正体",
+   "queries": [
+    "black hole visualization",
+    "black hole simulation",
+    "supermassive black hole"
+   ],
+   "keywords": [
+    "black hole",
+    "blackhole",
+    "accretion"
+   ],
+   "hooks": [
+    "光さえ、逃げられない。",
+    "ブラックホールは、穴ではありません。"
+   ],
+   "title_candidates": [
+    "ブラックホールの正体、穴じゃなかった。",
+    "光すら逃げられない天体の正体"
+   ],
+   "facts": [
+    {
+     "ja": "ブラックホールは穴ではなく、膨大な物質がとても小さな空間に詰め込まれた天体です。",
+     "evidence": "huge concentrations of matter packed into very tiny spaces",
+     "source": "https://science.nasa.gov/universe/black-holes/",
+     "emphasis": [
+      "穴ではなく"
+     ]
+    },
+    {
+     "ja": "その重力はすさまじく、事象の地平線より内側からは、光さえ逃げ出せません。",
+     "evidence": "nothing - not even light - can escape",
+     "source": "https://science.nasa.gov/universe/black-holes/",
+     "emphasis": [
+      "光さえ逃げ出せません"
+     ]
+    },
+    {
+     "ja": "事象の地平線は、地球や太陽のような表面ではなく、境界線のようなものです。",
+     "evidence": "The event horizon isn't a surface like Earth's or even the Sun's",
+     "source": "https://science.nasa.gov/universe/black-holes/",
+     "emphasis": [
+      "境界線"
+     ]
+    },
+    {
+     "ja": "私たちの天の川銀河を含め、大きな銀河のほとんどは中心に超大質量ブラックホールを持っています。",
+     "evidence": "Almost every large galaxy, including our Milky Way, has a supermassive black hole at its center",
+     "source": "https://science.nasa.gov/universe/black-holes/types/",
+     "emphasis": [
+      "超大質量ブラックホール"
+     ]
+    },
+    {
+     "ja": "その質量は、太陽の数十万倍から数十億倍にもなります。",
+     "evidence": "hundreds of thousands to billions of times the Sun's mass",
+     "source": "https://science.nasa.gov/universe/black-holes/types/",
+     "emphasis": [
+      "数十億倍"
+     ]
+    }
+   ],
+   "endings": [
+    "見えないはずの天体を、科学者たちは周りの光から探し出しています。",
+    "その内側で何が起きているのか、まだ誰にも分かっていません。"
+   ]
+  },
+  {
+   "id": "earth_ocean",
+   "category": "地球",
+   "theme": "宇宙から見た地球",
+   "name": "宇宙から見た地球",
+   "queries": [
+    "earth from space station",
+    "earth blue marble",
+    "ISS earth timelapse"
+   ],
+   "keywords": [
+    "earth",
+    "iss",
+    "space station",
+    "blue marble"
+   ],
+   "hooks": [
+    "宇宙から見ると、地球はほとんど海。",
+    "これが、私たちの住む星です。"
+   ],
+   "title_candidates": [
+    "宇宙から見た地球が美しすぎる",
+    "地球の約71%は海。その奥には…"
+   ],
+   "facts": [
+    {
+     "ja": "地球の表面の約71%は、海に覆われています。",
+     "evidence": "covers about 71% of the planet's surface",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "約71%",
+      "label": "海が占める割合"
+     },
+     "emphasis": [
+      "約71%"
+     ]
+    },
+    {
+     "ja": "そしてその海に、地球の水の97%が集まっています。",
+     "evidence": "contains 97% of Earth's water",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "emphasis": [
+      "97%"
+     ]
+    },
+    {
+     "ja": "実は地球の火山のほとんどは、海の底に隠れています。",
+     "evidence": "Almost all of Earth's volcanoes are hidden under these oceans",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "emphasis": [
+      "海の底"
+     ]
+    },
+    {
+     "ja": "地球の自転軸は23.4度傾いていて、この傾きが季節を生み出しています。",
+     "evidence": "This tilt causes our yearly cycle of seasons",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "emphasis": [
+      "23.4度",
+      "季節"
+     ],
+     "allow_numbers": {
+      "23.4": "Earth's axis of rotation is tilted 23.4 degrees（同ページ）"
+     }
+    },
+    {
+     "ja": "そして地球は、生命が存在すると分かっている、ただひとつの場所です。",
+     "evidence": "the only place we know of inhabited by living things",
+     "source": "https://science.nasa.gov/earth/facts/",
+     "emphasis": [
+      "ただひとつ"
+     ]
+    }
+   ],
+   "endings": [
+    "宇宙の暗闇の中で、この青さは本当に特別なのです。",
+    "宇宙飛行士たちが見ているのは、こんな景色です。"
+   ]
+  },
+  {
+   "id": "neptune_far",
+   "category": "海王星",
+   "theme": "惑星",
+   "name": "昼でも薄暗い海王星",
+   "queries": [
+    "neptune voyager 2",
+    "neptune webb",
+    "neptune"
+   ],
+   "keywords": [
+    "neptune"
+   ],
+   "hooks": [
+    "真昼なのに、夕暮れのように暗い星。",
+    "発見されてから、まだ1周しかしていない惑星。"
+   ],
+   "title_candidates": [
+    "真昼でも薄暗い惑星、海王星",
+    "1年が165年の惑星"
+   ],
+   "facts": [
+    {
+     "ja": "海王星は、太陽から地球の30倍以上も離れた場所を回っています。",
+     "evidence": "more than 30 times as far from the Sun as Earth",
+     "source": "https://science.nasa.gov/neptune/facts/",
+     "emphasis": [
+      "30倍以上"
+     ]
+    },
+    {
+     "ja": "そのため海王星の真昼は、私たちにとっての薄暗い夕暮れのようです。",
+     "evidence": "high noon on the big blue planet would seem like dim twilight to us",
+     "source": "https://science.nasa.gov/neptune/facts/",
+     "emphasis": [
+      "薄暗い夕暮れ"
+     ]
+    },
+    {
+     "ja": "地球に届く太陽の光は、海王星のおよそ900倍も明るいのです。",
+     "evidence": "roughly 900 times as bright as sunlight on Neptune",
+     "source": "https://science.nasa.gov/neptune/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "約900倍",
+      "label": "地球と海王星の日差しの明るさの差"
+     },
+     "emphasis": [
+      "900倍"
+     ]
+    },
+    {
+     "ja": "太陽を1周するのに165年。1846年の発見から、ようやく2011年に1周しました。",
+     "evidence": "In 2011 Neptune completed its first 165-year orbit since its discovery in 1846",
+     "source": "https://science.nasa.gov/neptune/facts/",
+     "emphasis": [
+      "165年"
+     ]
+    },
+    {
+     "ja": "そんな遠い星を間近で撮影した探査機は、1989年のボイジャー2号だけです。",
+     "evidence": "images taken by NASA's Voyager 2 in the summer of 1989 as it became the first spacecraft to fly by the planet",
+     "source": "https://science.nasa.gov/neptune/facts/",
+     "emphasis": [
+      "ボイジャー2号"
+     ],
+     "allow_numbers": {
+      "2": "Voyager 2（探査機名）"
+     }
+    }
+   ],
+   "endings": [
+    "太陽系の果ての青い星は、今も超音速の風に包まれています。",
+    "暗く冷たい世界にも、激しい嵐が吹いているのです。"
+   ]
+  },
+  {
+   "id": "uranus_sideways",
+   "category": "天王星",
+   "theme": "惑星",
+   "name": "横倒しで回る天王星",
+   "queries": [
+    "uranus webb",
+    "uranus voyager",
+    "uranus rings"
+   ],
+   "keywords": [
+    "uranus"
+   ],
+   "hooks": [
+    "この惑星、横倒しのまま回っています。",
+    "転がるように太陽を回る星があります。"
+   ],
+   "title_candidates": [
+    "横倒しで回る惑星、天王星",
+    "天王星が横向きの理由"
+   ],
+   "facts": [
+    {
+     "ja": "天王星の自転軸は97.77度も傾いていて、ほぼ横倒しの状態です。",
+     "evidence": "with a tilt of 97.77 degrees",
+     "source": "https://science.nasa.gov/uranus/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "97.77°",
+      "label": "天王星の自転軸の傾き"
+     },
+     "emphasis": [
+      "97.77度"
+     ]
+    },
+    {
+     "ja": "そのため天王星は、転がるボールのように太陽の周りを回っています。",
+     "evidence": "orbiting the Sun like a rolling ball",
+     "source": "https://science.nasa.gov/uranus/facts/",
+     "emphasis": [
+      "転がるボール"
+     ]
+    },
+    {
+     "ja": "この傾きは、大昔に地球ほどの天体と衝突した結果かもしれません。",
+     "evidence": "This may be the result of a collision with an Earth-sized object long ago",
+     "source": "https://science.nasa.gov/uranus/facts/",
+     "emphasis": [
+      "衝突"
+     ]
+    },
+    {
+     "ja": "太陽を1周するのに、地球の約84年かかります。",
+     "evidence": "in about 84 Earth years",
+     "source": "https://science.nasa.gov/uranus/facts/",
+     "emphasis": [
+      "約84年"
+     ]
+    },
+    {
+     "ja": "大気の最低気温はマイナス224度。場所によっては海王星より寒くなります。",
+     "evidence": "makes it even colder than Neptune in some places",
+     "source": "https://science.nasa.gov/uranus/facts/",
+     "emphasis": [
+      "マイナス224度"
+     ],
+     "allow_numbers": {
+      "224": "minimum temperature of 49K (-224.2 degrees Celsius)（同ページ）"
+     }
+    }
+   ],
+   "endings": [
+    "太陽系には、私たちの常識が通じない惑星があるのです。",
+    "青く静かに見える星にも、激しい過去が刻まれています。"
+   ]
+  },
+  {
+   "id": "enceladus_ocean",
+   "category": "土星の衛星",
+   "theme": "宇宙で発生する珍しい現象",
+   "name": "水を噴き出す衛星エンケラドス",
+   "queries": [
+    "enceladus plumes cassini",
+    "enceladus",
+    "saturn moon enceladus"
+   ],
+   "keywords": [
+    "enceladus"
+   ],
+   "hooks": [
+    "宇宙に向かって、水を噴き出す月。",
+    "この小さな月の下に、海があります。"
+   ],
+   "title_candidates": [
+    "水を噴き出す月、エンケラドス",
+    "生命がいるかもしれない土星の月"
+   ],
+   "facts": [
+    {
+     "ja": "土星の衛星エンケラドスは、氷に覆われた小さな世界です。",
+     "evidence": "Enceladus is a small, icy world",
+     "source": "https://science.nasa.gov/saturn/moons/enceladus/",
+     "emphasis": [
+      "氷"
+     ]
+    },
+    {
+     "ja": "その表面からは、水蒸気や氷の粒を噴き出す間欠泉のような噴出が見つかっています。",
+     "evidence": "geyser-like jets spewing water vapor and ice particles",
+     "source": "https://science.nasa.gov/saturn/moons/enceladus/",
+     "emphasis": [
+      "間欠泉"
+     ]
+    },
+    {
+     "ja": "噴出の正体は、氷の下にある塩水の海だと考えられています。",
+     "evidence": "subsurface saltwater ocean",
+     "source": "https://science.nasa.gov/saturn/moons/enceladus/",
+     "emphasis": [
+      "塩水の海"
+     ]
+    },
+    {
+     "ja": "表面は太陽系でもっとも白く、光をよく反射します。",
+     "evidence": "the whitest, most reflective surface in the solar system",
+     "source": "https://science.nasa.gov/saturn/moons/enceladus/",
+     "emphasis": [
+      "もっとも白く"
+     ]
+    },
+    {
+     "ja": "探査機カッシーニは、表面からわずか25キロの距離まで接近しました。",
+     "evidence": "came within about 16 miles (25 kilometers) of the surface of Enceladus",
+     "source": "https://science.nasa.gov/saturn/moons/enceladus/",
+     "emphasis": [
+      "25キロ"
+     ]
+    }
+   ],
+   "endings": [
+    "この海は、生命が存在できる環境かもしれないのです。",
+    "地球の外で生命を探すなら、ここは有力な候補のひとつです。"
+   ]
+  },
+  {
+   "id": "mercury_extreme",
+   "category": "水星",
+   "theme": "惑星",
+   "name": "灼熱と極寒の水星",
+   "queries": [
+    "mercury messenger",
+    "mercury planet",
+    "mercury transit"
+   ],
+   "keywords": [
+    "mercury",
+    "messenger"
+   ],
+   "hooks": [
+    "昼は430度、夜は極寒。",
+    "太陽が昇って、また沈んで、また昇る。"
+   ],
+   "title_candidates": [
+    "昼430度の惑星、水星",
+    "太陽が沈んでまた昇る惑星"
+   ],
+   "facts": [
+    {
+     "ja": "水星は太陽系でもっとも小さく、もっとも太陽に近い惑星です。",
+     "evidence": "Mercury is the smallest planet in our solar system and nearest to the Sun",
+     "source": "https://science.nasa.gov/mercury/facts/",
+     "emphasis": [
+      "もっとも小さく"
+     ]
+    },
+    {
+     "ja": "水星から見る太陽は、地球から見るより3倍以上も大きく見えます。",
+     "evidence": "the Sun would appear more than three times as large",
+     "source": "https://science.nasa.gov/mercury/facts/",
+     "emphasis": [
+      "3倍以上"
+     ],
+     "allow_numbers": {
+      "3": "more than three times as large（同ページ、英語表記）"
+     }
+    },
+    {
+     "ja": "昼の気温は430度に達します。",
+     "evidence": "day temperatures can reach highs of 800°F (430°C)",
+     "source": "https://science.nasa.gov/mercury/facts/",
+     "overlay": {
+      "type": "number",
+      "value": "430℃",
+      "label": "水星の昼の最高気温"
+     },
+     "emphasis": [
+      "430度"
+     ]
+    },
+    {
+     "ja": "ところが熱を保つ大気がないため、夜は一気に冷え込みます。",
+     "evidence": "Without an atmosphere to retain that heat at night",
+     "source": "https://science.nasa.gov/mercury/facts/",
+     "emphasis": [
+      "大気がない"
+     ]
+    },
+    {
+     "ja": "場所によっては、太陽が昇って沈み、また昇るように見えるのです。",
+     "evidence": "The morning Sun appears to rise briefly, set, and rise again",
+     "source": "https://science.nasa.gov/mercury/facts/",
+     "emphasis": [
+      "また昇る"
+     ]
+    }
+   ],
+   "endings": [
+    "太陽に一番近い惑星は、想像以上に過酷な世界でした。",
+    "小さな惑星にも、まだ多くの謎が残っています。"
+   ]
+  }
+ ]
+}

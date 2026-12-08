@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>設定</h1>
+<form method="post">
+<div class="grid g2">
+  <div class="card">
+    <h2>自動投稿</h2>
+    <label><input type="checkbox" name="enabled" {{ 'checked' if s.automation.enabled }}> 自動運用を ON にする（動画の準備と投稿を自動で行う）</label>
+    <label><input type="checkbox" name="require_approval" {{ 'checked' if s.automation.require_approval }}> 投稿前に承認を必須にする（おすすめ）</label>
+    <label>1日の投稿本数の上限</label><input type="number" name="max_per_day" min="1" max="10" value="{{ s.automation.max_per_day }}">
+    <label>投稿時間（日本時間・カンマ区切り）</label><input name="slots" value="{{ s.automation.slots_jst|join(', ') }}" style="width:100%">
+    <div style="margin-top:16px;padding:12px;border:1px solid #5c4a1c;border-radius:8px">
+      <label style="margin-top:0"><input type="checkbox" name="public_enabled" {{ 'checked' if s.automation.public_enabled }}> 公開での自動投稿を有効にする（予約公開）</label>
+      {% if not s.automation.public_enabled %}
+      <label><input type="checkbox" name="public_confirm"> 非公開のテスト投稿を YouTube Studio で確認し、内容・品質・権利表記に問題がないことを確認しました</label>
+      {% endif %}
+      <p class="small muted">OFF の間は、投稿はすべて「非公開」になります。</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>動画</h2>
+    <div class="row">
+      <div><label>最短（秒）</label><input type="number" name="min_seconds" value="{{ s.video.min_seconds }}" style="width:90px"></div>
+      <div><label>目標（秒）</label><input type="number" name="target_seconds" value="{{ s.video.target_seconds }}" style="width:90px"></div>
+      <div><label>最長（秒）</label><input type="number" name="max_seconds" value="{{ s.video.max_seconds }}" style="width:90px"></div>
+    </div>
+    <label>書き出し速度（遅いほど高画質）</label>
+    <select name="preset">{% for p in ['veryfast','faster','fast','medium','slow'] %}<option {{ 'selected' if s.video.preset == p }}>{{ p }}</option>{% endfor %}</select>
+    <h2 style="margin-top:20px">テーマ</h2>
+    <label>テーマの指定（空ならおまかせ）</label>
+    <select name="pinned_topic"><option value="">おまかせ</option>
+      {% for t in topics %}<option value="{{ t.id }}" {{ 'selected' if s.topics.pinned_topic == t.id }}>{{ t.name }}</option>{% endfor %}</select>
+    <label>新しいテーマを試す割合（0〜1）</label><input name="explore_ratio" value="{{ s.topics.explore_ratio }}" style="width:90px">
+  </div>
+  <div class="card">
+    <h2>ナレーション（VOICEVOX）</h2>
+    {% if voices %}
+    <label>音声</label>
+    <select name="speaker_name" id="sp">{% for v in voices %}<option {{ 'selected' if s.voice.speaker_name == v.name }}>{{ v.name }}</option>{% endfor %}</select>
+    <label>スタイル</label><input name="style_name" value="{{ s.voice.style_name }}">
+    {% else %}<p class="muted">VOICEVOX が起動していないため音声一覧を取得できません。</p>
+    <input type="hidden" name="speaker_name" value="{{ s.voice.speaker_name }}"><input type="hidden" name="style_name" value="{{ s.voice.style_name }}">{% endif %}
+    <label>話速</label><input name="speed" value="{{ s.voice.speed }}" style="width:90px">
+    <p class="small muted">音声を変えたら下の「規約を確認」を押してください。規約に「商用・非商用で利用可能」と明記された音声だけが使われ、説明欄にクレジットが自動で入ります。</p>
+    <table class="small">{% for name, l in lic.items() %}<tr><td>{{ name }}</td><td>{{ '商用可' if l.commercial_ok else '使用不可' }}</td><td>{{ l.credit }}</td></tr>{% endfor %}</table>
+  </div>
+  <div class="card">
+    <h2>字幕・音楽</h2>
+    <div class="row">
+      <div><label>字幕の大きさ</label><input type="number" name="font_size" value="{{ s.subtitle.font_size }}" style="width:90px"></div>
+      <div><label>強調色</label><input type="color" name="highlight_color" value="{{ s.subtitle.highlight_color }}"></div>
+      <div><label>字幕の背景の濃さ（0〜1）</label><input name="box_opacity" value="{{ s.subtitle.box_opacity }}" style="width:90px"></div>
+    </div>
+    <label>BGM の雰囲気</label>
+    <select name="bgm_style">{% for k, n in [('auto','テーマに合わせて自動'),('mystery','神秘的'),('majestic','壮大'),('tension','緊張感'),('calm','穏やか')] %}<option value="{{ k }}" {{ 'selected' if s.audio.bgm_style == k }}>{{ n }}</option>{% endfor %}</select>
+    <label>BGM の音量（dB, -30〜-14）</label><input type="number" name="bgm_volume_db" value="{{ s.audio.bgm_volume_db }}" style="width:90px">
+    <label><input type="checkbox" name="sfx" {{ 'checked' if s.audio.sfx }}> 効果音を入れる</label>
+    <h2 style="margin-top:20px">台本（ローカルLLM）</h2>
+    <label><input type="checkbox" name="use_llm" {{ 'checked' if s.llm.use_llm }}> ローカル LLM（Ollama）で台本を言い換える（試験機能）</label>
+    <label>モデル</label><input name="llm_model" value="{{ s.llm.model }}">
+    <p class="small muted">7B クラスのモデルは事実を取り違えることがあるため、ON にした動画は必ず承認待ちになります。OFF でも検証済みの事実から台本を組み立てます。</p>
+  </div>
+</div>
+<div style="margin-top:16px"><button class="btn primary">設定を保存</button></div>
+</form>
+<form method="post" action="/voice/check" style="margin-top:12px" class="row">
+  <input type="hidden" name="speaker_name" value="{{ s.voice.speaker_name }}"><input type="hidden" name="style_name" value="{{ s.voice.style_name }}">
+  <button class="btn">現在の音声の規約を確認</button>
+</form>
+{% endblock %}

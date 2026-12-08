@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}宇宙ショート管理{% endblock %}</title>
+<style>
+:root{--bg:#0d0f14;--surface:#191919;--surface2:#21232b;--line:#2c2f39;--text:#efefef;--muted:#9c9c9c;
+--accent:#338ced;--gold:#e9c46a;--ok:#0aac23;--warn:#d28e05;--bad:#eb6263;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"BIZ UDPGothic","Yu Gothic UI","Meiryo","Noto Sans CJK JP",sans-serif;font-size:15px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:center;gap:28px;padding:14px 28px;border-bottom:1px solid var(--line);background:#0a0c10;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;letter-spacing:.08em;color:var(--gold)}
+header nav a{color:var(--muted);margin-right:18px;font-size:14px}header nav a.on,header nav a:hover{color:var(--text);text-decoration:none}
+main{max-width:1240px;margin:0 auto;padding:24px 28px 60px}
+h1{font-size:22px;margin:4px 0 18px;font-weight:700}h2{font-size:16px;margin:0 0 12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:30px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .sub{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.b-ok{color:#7fe08f;border-color:#2c5a33}.b-warn{color:#f0c060;border-color:#5c4a1c}.b-bad{color:#ff9a9a;border-color:#5c2a2a}.b-blue{color:#8cc4ff;border-color:#24466e}
+.btn{display:inline-block;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);text-decoration:none}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{border-color:#5c2a2a;color:#ff9a9a}
+input,select,textarea{background:#0f1116;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px}
+textarea{width:100%;min-height:160px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 4px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:14px;border:1px solid var(--line)}
+.flash.ok{border-color:#2c5a33;background:#10200f}.flash.warn{border-color:#5c4a1c;background:#221b0b}
+.muted{color:var(--muted)}.small{font-size:12px}
+.job{font-size:13px;color:var(--muted)}
+.chart-wrap{position:relative}.tip{position:absolute;pointer-events:none;background:#0a0c10;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:12px;display:none;white-space:nowrap}
+.bar{height:8px;background:var(--accent);border-radius:0 4px 4px 0}
+video{max-height:640px;border-radius:10px;background:#000}
+.kv td:first-child{color:var(--muted);width:150px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">COSMOS SHORTS</div>
+  <nav>
+    {% set p = request.path %}
+    <a href="/" class="{{ 'on' if p == '/' }}">ダッシュボード</a>
+    <a href="/videos" class="{{ 'on' if p.startswith('/videos') }}">動画</a>
+    <a href="/make" class="{{ 'on' if p.startswith('/make') }}">手動生成</a>
+    <a href="/assets" class="{{ 'on' if p.startswith('/assets') }}">素材・権利</a>
+    <a href="/settings" class="{{ 'on' if p.startswith('/settings') }}">設定</a>
+    <a href="/youtube" class="{{ 'on' if p.startswith('/youtube') }}">YouTube連携</a>
+    <a href="/logs" class="{{ 'on' if p.startswith('/logs') }}">ログ</a>
+  </nav>
+  <div class="job" style="margin-left:auto">
+    {% if job %}{{ job.name }}：{{ {'running':'実行中…','done':'完了','error':'エラー'}[job.state] }}{% endif %}
+  </div>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+{% if job and job.state == 'running' %}<script>setTimeout(()=>location.reload(), 8000)</script>{% endif %}
+</body>
+</html>

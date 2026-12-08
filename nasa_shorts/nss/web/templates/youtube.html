@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>YouTube 連携</h1>
+<div class="card">
+  {% if info %}
+    <p>連携済み：<strong>{{ info.title }}</strong>（登録者 {{ info.subscribers if not info.hidden_subscribers else '非公開' }}・動画 {{ info.videos }} 本）</p>
+  {% elif err %}<p style="color:#ff9a9a">{{ err }}</p>
+  {% else %}
+    <p>まだ連携していません。</p>
+    {% if not has_client %}
+      <p class="muted">先に Google Cloud で OAuth クライアント（デスクトップアプリ）を作成し、ダウンロードした JSON を次の場所に保存してください：<br><code>{{ client_path }}</code><br>手順は docs/SETUP_YOUTUBE.md を参照。</p>
+    {% else %}
+      <form method="post"><button class="btn primary">Google アカウントで連携する</button></form>
+      <p class="small muted">ボタンを押すとブラウザが開きます。投稿したいチャンネルのアカウントを選び、許可してください。</p>
+    {% endif %}
+  {% endif %}
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>注意</h2>
+  <ul class="small">
+    <li>API の利用上限：動画のアップロードは既定で1日100回、それ以外の操作は1日10,000単位（太平洋時間0時にリセット）。このシステムは1日数十単位程度しか使いません。</li>
+    <li>上限を増やしたい場合や審査が必要と言われた場合は、Google Cloud の「YouTube API Services - Audit and Quota Extension Form」から正規に申請してください（回避はしません）。</li>
+    <li>認証情報は <code>data/secrets/</code> に保存され、Git には含まれません。</li>
+  </ul>
+</div>
+{% endblock %}

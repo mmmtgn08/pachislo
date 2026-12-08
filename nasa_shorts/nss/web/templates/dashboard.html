@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row" style="justify-content:space-between">
+  <h1>ダッシュボード</h1>
+  <div class="row">
+    <span class="badge {{ 'b-ok' if settings.automation.enabled else '' }}">自動投稿 {{ 'ON' if settings.automation.enabled else 'OFF' }}</span>
+    <span class="badge {{ 'b-warn' if not settings.automation.public_enabled else 'b-ok' }}">{{ '公開投稿 ON（予約公開）' if settings.automation.public_enabled else 'テスト運用（非公開で投稿）' }}</span>
+    <span class="badge {{ 'b-ok' if authorized else 'b-bad' }}">YouTube {{ '連携済み' if authorized else '未連携' }}</span>
+    <form method="post" action="/run/cycle"><button class="btn">今すぐ定期処理を実行</button></form>
+  </div>
+</div>
+
+<div class="grid g4">
+  <div class="card stat"><div class="label">本日の投稿数</div><div class="value">{{ today_count }} <span class="small muted">/ {{ settings.automation.max_per_day }}</span></div><div class="sub">日本時間</div></div>
+  <div class="card stat"><div class="label">累計投稿数</div><div class="value">{{ total }}</div><div class="sub">このシステムから投稿した本数</div></div>
+  <div class="card stat"><div class="label">累計再生回数</div><div class="value">{{ s.total_views|num if s.total_views is not none else '取得不可' }}</div><div class="sub">最終取得 {{ stats_at|jst }}</div></div>
+  <div class="card stat"><div class="label">登録者数</div><div class="value">{{ s.subscribers|num if s.subscribers is not none else '取得不可' }}</div><div class="sub">{{ '非公開設定のため取得不可の場合あり' }}</div></div>
+</div>
+
+<div class="grid g3" style="margin-top:16px">
+  <div class="card">
+    <h2>現在の処理状況</h2>
+    <table class="kv">
+      <tr><td>最終定期実行</td><td>{{ heartbeat|jst }}</td></tr>
+      <tr><td>承認待ち</td><td><a href="/videos?status=awaiting_approval">{{ counts.get('awaiting_approval', 0) }} 本</a></td></tr>
+      <tr><td>投稿待ち（承認済み）</td><td><a href="/videos?status=approved">{{ counts.get('approved', 0) }} 本</a></td></tr>
+      <tr><td>品質審査NG / 失敗</td><td><a href="/videos?status=qc_failed">{{ counts.get('qc_failed', 0) }}</a> / <a href="/videos?status=failed">{{ counts.get('failed', 0) }}</a></td></tr>
+      <tr><td>エラー（7日間）</td><td><a href="/logs?level=error" class="{{ 'b-bad' if errors }}">{{ errors }} 件</a></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>次回投稿予定</h2>
+    <table>
+      {% for it in next_items %}
+      <tr><td>{{ it.slot }}</td><td>{% if it.video %}<a href="/videos/{{ it.video.id }}">{{ it.video.title }}</a>{% else %}<span class="muted">未割り当て</span>{% endif %}</td></tr>
+      {% else %}<tr><td class="muted">予定なし</td></tr>{% endfor %}
+    </table>
+    {% if suggest %}<p class="small muted">分析による投稿時間の提案: {{ suggest|join('・') }}（設定で変更できます）</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>人気テーマランキング</h2>
+    {% if s.topic_rank %}
+    {% set mx = (s.topic_rank|map(attribute='avg_views')|max) or 1 %}
+    <table>
+      {% for r in s.topic_rank[:6] %}
+      <tr><td>{{ topics.get(r.topic_id, r.topic_id) }}<div class="bar" style="width:{{ (100 * (r.avg_views or 0) / mx)|round }}%"></div></td>
+          <td class="n">{{ (r.avg_views or 0)|round|int }}<div class="small muted">平均再生・{{ r.n }}本</div></td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="muted">投稿後のデータがたまると表示されます（取得不可）。</p>{% endif %}
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="row" style="justify-content:space-between"><h2>再生回数の推移（累計）</h2>
+    <button class="btn small" onclick="document.getElementById('trendtable').toggleAttribute('hidden')">表で見る</button></div>
+  {% if trend|length >= 2 %}
+  <div class="chart-wrap" id="chart"></div>
+  <div class="tip" id="tip"></div>
+  <script>
+  const data = {{ trend|tojson }};
+  (function(){
+    const W = document.getElementById('chart').clientWidth || 1100, H = 240, P = {l:56, r:16, t:12, b:28};
+    const xs = data.map((d,i)=>i), ys = data.map(d=>d.views||0);
+    const ymax = Math.max(...ys) * 1.1 || 1;
+    const X = i => P.l + (W-P.l-P.r) * (i/(data.length-1||1));
+    const Y = v => H-P.b - (H-P.t-P.b) * (v/ymax);
+    let g = '';
+    for (let k=0;k<=4;k++){ const v = ymax*k/4; g += `<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c2f39"/><text x="${P.l-8}" y="${Y(v)+4}" fill="#9c9c9c" font-size="11" text-anchor="end">${Math.round(v).toLocaleString()}</text>`; }
+    const step = Math.ceil(data.length/8);
+    data.forEach((d,i)=>{ if(i%step===0) g += `<text x="${X(i)}" y="${H-8}" fill="#9c9c9c" font-size="11" text-anchor="middle">${d.date.slice(5)}</text>`; });
+    const path = data.map((d,i)=>`${i?'L':'M'}${X(i)},${Y(d.views||0)}`).join('');
+    document.getElementById('chart').innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="累計再生回数の推移">${g}<path d="${path}" fill="none" stroke="#338ced" stroke-width="2"/><line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="#9c9c9c" stroke-dasharray="3 3" visibility="hidden"/><circle id="cd" r="5" fill="#338ced" stroke="#191919" stroke-width="2" visibility="hidden"/><rect x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent" id="hit"/></svg>`;
+    const tip = document.getElementById('tip'), hit = document.getElementById('hit');
+    hit.addEventListener('mousemove', e => {
+      const r = hit.getBoundingClientRect(); const i = Math.round((e.clientX - r.left)/(r.width) * (data.length-1));
+      const d = data[Math.max(0,Math.min(data.length-1,i))]; const x = X(data.indexOf(d)), y = Y(d.views||0);
+      for (const id of ['cx','cd']) document.getElementById(id).setAttribute('visibility','visible');
+      document.getElementById('cx').setAttribute('x1',x); document.getElementById('cx').setAttribute('x2',x);
+      document.getElementById('cd').setAttribute('cx',x); document.getElementById('cd').setAttribute('cy',y);
+      tip.style.display='block'; tip.style.left=(x+12)+'px'; tip.style.top=(y+20)+'px';
+      tip.textContent = `${d.date}  ${(d.views||0).toLocaleString()} 回`;
+    });
+    hit.addEventListener('mouseleave', ()=>{ tip.style.display='none'; for (const id of ['cx','cd']) document.getElementById(id).setAttribute('visibility','hidden'); });
+  })();
+  </script>
+  {% else %}<p class="muted">再生数の取得が2回以上行われるとグラフが表示されます（現在: 取得不可）。</p>{% endif %}
+  <table id="trendtable" hidden><tr><th>日付</th><th class="n">累計再生回数</th></tr>
+    {% for d in trend %}<tr><td>{{ d.date }}</td><td class="n">{{ d.views|num }}</td></tr>{% endfor %}</table>
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2>動画別の再生回数</h2>
+    <table>
+      <tr><th>タイトル</th><th class="n">再生</th><th class="n">平均視聴率</th><th class="n">高評価</th></tr>
+      {% for v in uploaded %}{% set st = s.per_video.get(v.youtube_id) %}
+      <tr><td><a href="/videos/{{ v.id }}">{{ v.title }}</a><div class="small muted">{{ v.scheduled_at|jst }}・{{ v.privacy or '' }}</div></td>
+        <td class="n">{{ st.views|num if st else '取得不可' }}</td>
+        <td class="n">{{ ('%.0f%%' % st.avg_view_percentage) if st and st.avg_view_percentage is not none else '取得不可' }}</td>
+        <td class="n">{{ st.likes|num if st else '取得不可' }}</td></tr>
+      {% else %}<tr><td class="muted" colspan="4">まだ投稿がありません</td></tr>{% endfor %}
+    </table>
+    {% if s.analytics_ok == false %}<p class="small muted">YouTube Analytics API を取得できませんでした（平均視聴率などは取得不可）: {{ s.analytics_error }}</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>最近の出来事</h2>
+    <table>{% for e in recent_events %}
+      <tr><td class="small muted" style="white-space:nowrap">{{ e.at|jst }}</td><td><span class="badge {{ 'b-bad' if e.level=='error' else ('b-warn' if e.level=='warn' else '') }}">{{ e.stage }}</span> {{ e.message[:120] }}</td></tr>
+    {% endfor %}</table>
+  </div>
+</div>
+{% endblock %}

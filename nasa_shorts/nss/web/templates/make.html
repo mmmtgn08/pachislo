@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>動画の手動生成</h1>
+<div class="card">
+  <form method="post" class="row">
+    <select name="topic">
+      <option value="">おまかせ（スコアの高いテーマ）</option>
+      {% for r in ranked %}<option value="{{ r.topic_id }}">{{ r.name }}（スコア {{ r.score }}）</option>{% endfor %}
+    </select>
+    <button class="btn primary">作成する</button>
+  </form>
+  <p class="small muted">作成した動画は「承認待ち」になります。プレビューで確認してから承認してください。1本あたり3〜10分ほどかかります（PCの性能による）。</p>
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>テーマのスコア（内訳）</h2>
+  <table><tr><th>テーマ</th><th class="n">スコア</th><th>内訳</th></tr>
+  {% for r in ranked %}<tr><td>{{ r.name }}<div class="small muted">{{ r.topic_id }}</div></td><td class="n">{{ r.score }}</td>
+    <td class="small">{% for k, val in r.breakdown.items() %}<span class="badge">{{ k }}: {{ val }}</span> {% endfor %}</td></tr>{% endfor %}
+  </table>
+  <p class="small muted">「取得不可」はデータがまだないことを示し、スコアには加算していません（推測値は使いません）。</p>
+</div>
+{% endblock %}
