@@ -1,10 +1,10 @@
 {
  "analytics": {},
- "updated": "2026-12-10 16:46",
+ "updated": "2026-12-10 18:39",
  "channel": {
   "subscribers": 21,
   "views": 41839,
-  "videos": 35
+  "videos": 36
  },
  "videos": {
   "uUXOzAz0WQk": {
@@ -138,7 +138,7 @@
    "comment": 1
   },
   "kviX03eXIrQ": {
-   "view": 1467,
+   "view": 1476,
    "like": 4,
    "comment": 1
   },
@@ -153,13 +153,18 @@
    "comment": 1
   },
   "R-dfLHteics": {
-   "view": 820,
+   "view": 822,
    "like": 7,
    "comment": 1
   },
   "an3kKKu8PYU": {
-   "view": 984,
-   "like": 5,
+   "view": 996,
+   "like": 6,
+   "comment": 1
+  },
+  "p34yy1hxqis": {
+   "view": 582,
+   "like": 0,
    "comment": 1
   }
  }
