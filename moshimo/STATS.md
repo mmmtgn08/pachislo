@@ -1,57 +1,59 @@
 # 再生数レポート（自動更新）
 
-更新: 2026-12-10 18:39（日本時間）
+更新: 2026-12-11 19:54（日本時間）
 
 ## 収益化（YouTube パートナープログラム・ショート）までの進み具合
 
 | 項目 | 今 | 条件 | 達成率 |
 |---|---|---|---|
-| 登録者 | 21人 | 1,000人 | 2.1% |
-| 直近90日に投稿したショートの再生 | 38,963回 | 10,000,000回 | 0.39% |
+| 登録者 | 23人 | 1,000人 | 2.3% |
+| 直近90日に投稿したショートの再生 | 40,936回 | 10,000,000回 | 0.41% |
 | （別ルート）長尺の総再生時間 | YouTube Studio で確認 | 4,000時間/12か月 | — |
 
-- 今の条件（90日で1,000万回）で申し込めるのは **2027年1月31日まで（あと52日）**。2月1日からは2,000万回になる
+- 今の条件（90日で1,000万回）で申し込めるのは **2027年1月31日まで（あと51日）**。2月1日からは2,000万回になる
 - 「直近90日に投稿した動画の再生」は目安。正確な数字（90日間の有効視聴回数）は YouTube Studio の「収益化」画面で確認する
-- チャンネル全体: 再生 41,839回 / 動画 36本
+- チャンネル全体: 再生 43,828回 / 動画 38本
 
 ## 動画ごと（再生の多い順）
 
 | 投稿日 | タイトル | 再生 | 高評価 | コメント | 平均視聴率 | 平均視聴秒 | 登録増 |
 |---|---|---|---|---|---|---|---|
-| 2026-11-19 | [もしも地球から虫が全部消えたら…](https://youtube.com/shorts/HVGyBvj1yik) | 4,104 | 31 | 0 | — | — | — |
-| 2026-11-24 | [もしも今、氷河期が来たら…](https://youtube.com/shorts/ciKSfOByyl8) | 1,886 | 18 | 3 | — | — | — |
-| 2026-11-29 | [もしも地球が太陽から2倍はなれたら…](https://youtube.com/shorts/ucaJVl1f7S4) | 1,625 | 9 | 1 | — | — | — |
-| 2026-12-08 | [もしも夜空から月が消えたら…](https://youtube.com/shorts/kviX03eXIrQ) | 1,476 | 4 | 1 | — | — | — |
-| 2026-11-18 | [もしも地球の自転が止まったら…](https://youtube.com/shorts/5e1b38uQWTo) | 1,462 | 12 | 0 | — | — | — |
-| 2026-11-23 | [もしも巨大な小惑星が地球にぶつかったら…](https://youtube.com/shorts/87DxXh8iNtA) | 1,411 | 7 | 3 | — | — | — |
-| 2026-11-28 | [もしも月が地球に落ちてきたら…](https://youtube.com/shorts/dDL39WbmZzs) | 1,380 | 9 | 1 | — | — | — |
-| 2026-11-27 | [もしも超巨大火山が噴火したら…](https://youtube.com/shorts/Vc5IjtLAM3c) | 1,330 | 6 | 1 | — | — | — |
-| 2026-11-16 | [もしも5秒間太陽の光が止まったら…](https://youtube.com/shorts/uUXOzAz0WQk) | 1,255 | 8 | 2 | — | — | — |
-| 2026-12-04 | [もしも世界中で雨が1年間ふらなかったら…](https://youtube.com/shorts/HGnNzoTIJkQ) | 1,252 | 10 | 1 | — | — | — |
-| 2026-11-25 | [もしも地球の重力が半分になったら…](https://youtube.com/shorts/VRJTqdM6j1g) | 1,228 | 4 | 1 | — | — | — |
-| 2026-11-16 | [もしも世界中が5秒間停電したら…](https://youtube.com/shorts/sj9oNZvAEws) | 1,207 | 6 | 0 | — | — | — |
-| 2026-11-26 | [もしも太陽の明るさが2倍になったら…](https://youtube.com/shorts/rNm4fNZN9uw) | 1,200 | 1 | 3 | — | — | — |
+| 2026-11-19 | [もしも地球から虫が全部消えたら…](https://youtube.com/shorts/HVGyBvj1yik) | 4,106 | 31 | 0 | — | — | — |
+| 2026-11-24 | [もしも今、氷河期が来たら…](https://youtube.com/shorts/ciKSfOByyl8) | 1,887 | 18 | 3 | — | — | — |
+| 2026-11-29 | [もしも地球が太陽から2倍はなれたら…](https://youtube.com/shorts/ucaJVl1f7S4) | 1,627 | 9 | 1 | — | — | — |
+| 2026-12-08 | [もしも夜空から月が消えたら…](https://youtube.com/shorts/kviX03eXIrQ) | 1,527 | 4 | 1 | — | — | — |
+| 2026-11-18 | [もしも地球の自転が止まったら…](https://youtube.com/shorts/5e1b38uQWTo) | 1,463 | 12 | 0 | — | — | — |
+| 2026-11-23 | [もしも巨大な小惑星が地球にぶつかったら…](https://youtube.com/shorts/87DxXh8iNtA) | 1,412 | 7 | 3 | — | — | — |
+| 2026-11-28 | [もしも月が地球に落ちてきたら…](https://youtube.com/shorts/dDL39WbmZzs) | 1,381 | 9 | 1 | — | — | — |
+| 2026-11-27 | [もしも超巨大火山が噴火したら…](https://youtube.com/shorts/Vc5IjtLAM3c) | 1,331 | 6 | 1 | — | — | — |
+| 2026-12-04 | [もしも世界中で雨が1年間ふらなかったら…](https://youtube.com/shorts/HGnNzoTIJkQ) | 1,259 | 10 | 1 | — | — | — |
+| 2026-11-16 | [もしも5秒間太陽の光が止まったら…](https://youtube.com/shorts/uUXOzAz0WQk) | 1,256 | 8 | 2 | — | — | — |
+| 2026-11-25 | [もしも地球の重力が半分になったら…](https://youtube.com/shorts/VRJTqdM6j1g) | 1,231 | 4 | 1 | — | — | — |
+| 2026-11-16 | [もしも世界中が5秒間停電したら…](https://youtube.com/shorts/sj9oNZvAEws) | 1,210 | 6 | 0 | — | — | — |
+| 2026-11-26 | [もしも太陽の明るさが2倍になったら…](https://youtube.com/shorts/rNm4fNZN9uw) | 1,202 | 1 | 3 | — | — | — |
 | 2026-12-01 | [もしも太陽が永遠に消えたら…](https://youtube.com/shorts/fY5yQmK1sTI) | 1,176 | 2 | 5 | — | — | — |
-| 2026-12-06 | [もしも地球の平均気温が10℃上がったら…](https://youtube.com/shorts/3x8IDPvyiB0) | 1,153 | 4 | 1 | — | — | — |
-| 2026-11-22 | [もしも地球の植物が全部消えたら…](https://youtube.com/shorts/-4kHRior9QQ) | 1,111 | 4 | 1 | — | — | — |
+| 2026-12-06 | [もしも地球の平均気温が10℃上がったら…](https://youtube.com/shorts/3x8IDPvyiB0) | 1,154 | 4 | 1 | — | — | — |
+| 2026-11-22 | [もしも地球の植物が全部消えたら…](https://youtube.com/shorts/-4kHRior9QQ) | 1,112 | 4 | 1 | — | — | — |
 | 2026-12-02 | [もしも1日が1時間になったら…](https://youtube.com/shorts/OT6d5g2wbVA) | 1,096 | 5 | 1 | — | — | — |
-| 2026-12-07 | [もしも地球に別の惑星がぶつかったら…](https://youtube.com/shorts/yeA0D1-CBUE) | 1,081 | 10 | 1 | — | — | — |
+| 2026-12-07 | [もしも地球に別の惑星がぶつかったら…](https://youtube.com/shorts/yeA0D1-CBUE) | 1,085 | 10 | 1 | — | — | — |
+| 2026-12-07 | [もしも地球の重力が消えたら…](https://youtube.com/shorts/djBvHlw1ZDY) | 1,082 | 6 | 1 | — | — | — |
 | 2026-12-03 | [もしも空気から二酸化炭素が全部消えたら…](https://youtube.com/shorts/Rq068EoidXc) | 1,080 | 5 | 1 | — | — | — |
-| 2026-12-07 | [もしも地球の重力が消えたら…](https://youtube.com/shorts/djBvHlw1ZDY) | 1,079 | 6 | 1 | — | — | — |
 | 2026-11-20 | [もしも地球の大気が消えたら…](https://youtube.com/shorts/M8KigCd7MQw) | 1,078 | 6 | 3 | — | — | — |
+| 2026-12-09 | [もしも世界中の森が一度に燃えたら…](https://youtube.com/shorts/E-u6wMgs6eQ) | 1,045 | 9 | 1 | — | — | — |
+| 2026-12-09 | [もしも流れ星が燃えつきずに落ちてきたら…](https://youtube.com/shorts/R-dfLHteics) | 1,045 | 12 | 3 | — | — | — |
+| 2026-12-11 | [もしも地球の中心が空っぽになったら…](https://youtube.com/shorts/J2MU1L02qm0) | 1,043 | 4 | 1 | — | — | — |
 | 2026-12-05 | [もしも地球が月くらい小さくなったら…](https://youtube.com/shorts/3dQM1IO7vPc) | 1,039 | 1 | 3 | — | — | — |
-| 2026-12-05 | [もしも地球の片側が永遠に昼になったら…](https://youtube.com/shorts/PBZwLi2JNik) | 1,032 | 5 | 2 | — | — | — |
-| 2026-12-09 | [もしも世界中の森が一度に燃えたら…](https://youtube.com/shorts/E-u6wMgs6eQ) | 1,031 | 9 | 1 | — | — | — |
+| 2026-12-05 | [もしも地球の片側が永遠に昼になったら…](https://youtube.com/shorts/PBZwLi2JNik) | 1,033 | 5 | 2 | — | — | — |
 | 2026-12-06 | [もしも世界中で雪が降りやまなかったら…](https://youtube.com/shorts/FMA6_SBKAfI) | 1,025 | 1 | 1 | — | — | — |
-| 2026-12-10 | [もしも地球の海が全部凍ったら…](https://youtube.com/shorts/an3kKKu8PYU) | 996 | 6 | 1 | — | — | — |
-| 2026-11-17 | [もしも地球から5秒間雲が消えたら…](https://youtube.com/shorts/Wy96VHnCZj4) | 966 | 8 | 3 | — | — | — |
+| 2026-12-10 | [もしも地球の海が全部凍ったら…](https://youtube.com/shorts/an3kKKu8PYU) | 1,021 | 6 | 1 | — | — | — |
+| 2026-11-17 | [もしも地球から5秒間雲が消えたら…](https://youtube.com/shorts/Wy96VHnCZj4) | 967 | 8 | 3 | — | — | — |
 | 2026-11-21 | [もしも地球の磁場が消えたら…](https://youtube.com/shorts/UWLNcizj6Rs) | 939 | 1 | 1 | — | — | — |
-| 2026-11-30 | [もしも空気中の酸素が2倍になったら…](https://youtube.com/shorts/_f5fGDs-z4g) | 852 | 5 | 1 | — | — | — |
-| 2026-12-09 | [もしも流れ星が燃えつきずに落ちてきたら…](https://youtube.com/shorts/R-dfLHteics) | 822 | 7 | 1 | — | — | — |
-| 2026-12-10 | [もしも地球の空気が半分になったら…](https://youtube.com/shorts/p34yy1hxqis) | 582 | 0 | 1 | — | — | — |
-| 2026-12-08 | [もしも地球から晴れの日が消えたら…](https://youtube.com/shorts/7lpPvlaFUck) | 9 | 0 | 1 | — | — | — |
+| 2026-11-30 | [もしも空気中の酸素が2倍になったら…](https://youtube.com/shorts/_f5fGDs-z4g) | 853 | 5 | 1 | — | — | — |
+| 2026-12-10 | [もしも地球の空気が半分になったら…](https://youtube.com/shorts/p34yy1hxqis) | 849 | 2 | 1 | — | — | — |
+| 2026-12-11 | [もしも海の水が全部蒸発したら…](https://youtube.com/shorts/taef7Q7oIE8) | 311 | 2 | 1 | — | — | — |
+| 2026-12-08 | [もしも地球から晴れの日が消えたら…](https://youtube.com/shorts/7lpPvlaFUck) | 11 | 0 | 1 | — | — | — |
 
-平均再生: 1,218回 / 本（32本）
+平均再生: 1,204回 / 本（34本）
 
 - 平均視聴率・平均視聴秒・登録増は YouTube Analytics（2〜3日遅れで反映）。平均視聴率は100%を超えることがある（ループ再生）
 - 平均視聴率が高い回ほど、YouTube が広く配りやすい。冒頭の数秒で離脱されていないかの目安にする
