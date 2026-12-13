@@ -4,6 +4,7 @@ import {Cam, Person, Stars} from './common';
 import {Building, Car, Ground, Realism, Road, Tree, rbox} from './models';
 import {Animals, Farm, Room, SkyScene, Space, Underwater} from './Scenes2';
 import {Earth} from './Earth';
+import {Beach, Desert, Forest, Polar, StarSky, Volcano} from './Scenes3';
 import {Affected, Outdoor, darkK, eventAt, freezeK, iced} from './events';
 import {Style, ease, lerp, prog, rnd} from '../lib';
 
@@ -36,7 +37,7 @@ export const EarthIntro: React.FC<SceneProps> = ({frame, frames, variant}) => {
   );
 };
 
-/** 地球のエンディング: crumble / ice / dark / fine / float */
+/** 地球のエンディング: crumble / ice / dark / fine / float / impact / burn / flood / dry */
 export const EarthEnd: React.FC<SceneProps> = ({frame, frames, event = 'crumble', variant}) => {
   const k = ease(prog(frame, 10, frames * 0.75));
   const zoomOut = event === 'crumble' || event === 'impact' ? lerp(7.5, 12, k) : lerp(6.5, 8, k);
@@ -53,11 +54,13 @@ export const EarthEnd: React.FC<SceneProps> = ({frame, frames, event = 'crumble'
         rotation={0.8 + frame * 0.01}
         crumble={event === 'crumble' ? k : event === 'impact' ? ease(prog(frame, frames * 0.38, frames * 0.85)) : 0}
         atmosphere={event === 'crumble' || event === 'float' ? 1 - k : 1}
-        clouds={event === 'crumble' ? 1 - k : event === 'ice' ? 1 - k * 0.5 : 1}
+        clouds={event === 'crumble' || event === 'dry' ? 1 - k : event === 'ice' ? 1 - k * 0.5 : 1}
         ice={event === 'ice' ? k : 0}
         lights={event === 'dark' ? k : 0}
         strip={event === 'float' ? k : 0}
         burn={event === 'burn' ? k : 0}
+        flood={event === 'flood' ? k : 0}
+        dry={event === 'dry' ? k : 0}
       />
       {event === 'impact' && <AsteroidHit frame={frame} frames={frames} />}
     </>
@@ -432,4 +435,10 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   room: Room,
   animals: Animals,
   farm: Farm,
+  desert: Desert,
+  polar: Polar,
+  volcano: Volcano,
+  forest: Forest,
+  beach: Beach,
+  starsky: StarSky,
 };

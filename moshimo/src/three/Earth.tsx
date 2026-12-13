@@ -85,8 +85,10 @@ export const Earth: React.FC<{
   lights?: number; // 0..1 夜側の街明かり
   strip?: number; // 0..1 大気や海が宇宙へ流れ出す
   burn?: number; // 0..1 地表が赤く焼ける
+  flood?: number; // 0..1 陸が海に沈む
+  dry?: number; // 0..1 海が干上がり茶色い星になる
   radius?: number;
-}> = ({rotation, atmosphere = 1, clouds = 1, crumble = 0, ice = 0, lights = 0, strip = 0, burn = 0, radius = 2}) => {
+}> = ({rotation, atmosphere = 1, clouds = 1, crumble = 0, ice = 0, lights = 0, strip = 0, burn = 0, flood = 0, dry = 0, radius = 2}) => {
   const tex = useMemo(makeTextures, []);
   const frags = useMemo(
     () =>
@@ -141,6 +143,18 @@ export const Earth: React.FC<{
         <mesh rotation={[0, rotation * 1.25, 0]}>
           <sphereGeometry args={[radius * 1.015, 64, 48]} />
           <meshStandardMaterial map={tex.clouds} transparent opacity={clouds} depthWrite={false} />
+        </mesh>
+      )}
+      {flood > 0 && (
+        <mesh rotation={[0, rotation, 0]}>
+          <sphereGeometry args={[radius * 1.005, 64, 48]} />
+          <meshStandardMaterial color="#1d5fbf" transparent opacity={0.9 * flood} roughness={0.25} metalness={0.1} depthWrite={false} />
+        </mesh>
+      )}
+      {dry > 0 && (
+        <mesh rotation={[0, rotation, 0]}>
+          <sphereGeometry args={[radius * 1.005, 64, 48]} />
+          <meshStandardMaterial color="#b9895a" transparent opacity={0.9 * dry} roughness={1} depthWrite={false} />
         </mesh>
       )}
       {burn > 0 && (

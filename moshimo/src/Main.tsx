@@ -135,7 +135,7 @@ const SceneView: React.FC<{scene: Scene; index: number; st: Style; showCountdown
   const tr = useTransition(st.transition, index > 0);
   // 爆発・隕石・衝突で画面を揺らす
   const shakeAt = scene.type === 'earthEnd' ? Math.round(scene.frames * 0.35) : eventAt(scene.frames) + (scene.type === 'space' ? 20 : 0);
-  const shaky = ['explode', 'meteor', 'impact'].includes(scene.event ?? '') && frame >= shakeAt && frame < shakeAt + 24;
+  const shaky = ['explode', 'meteor', 'impact', 'erupt'].includes(scene.event ?? '') && frame >= shakeAt && frame < shakeAt + 24;
   const sk = shaky ? (1 - (frame - shakeAt) / 24) * 18 : 0;
   const shakeStyle: React.CSSProperties = sk ? {transform: `translate(${Math.sin(frame * 7.3) * sk}px, ${Math.cos(frame * 9.1) * sk}px)`} : {};
   return (
