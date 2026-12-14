@@ -87,8 +87,10 @@ export const Earth: React.FC<{
   burn?: number; // 0..1 地表が赤く焼ける
   flood?: number; // 0..1 陸が海に沈む
   dry?: number; // 0..1 海が干上がり茶色い星になる
+  aurora?: number; // 0..1 オーロラが極から低緯度へ広がる
   radius?: number;
-}> = ({rotation, atmosphere = 1, clouds = 1, crumble = 0, ice = 0, lights = 0, strip = 0, burn = 0, flood = 0, dry = 0, radius = 2}) => {
+  time?: number;
+}> = ({rotation, atmosphere = 1, clouds = 1, crumble = 0, ice = 0, lights = 0, strip = 0, burn = 0, flood = 0, dry = 0, aurora = 0, radius = 2, time = 0}) => {
   const tex = useMemo(makeTextures, []);
   const frags = useMemo(
     () =>
@@ -145,6 +147,19 @@ export const Earth: React.FC<{
           <meshStandardMaterial map={tex.clouds} transparent opacity={clouds} depthWrite={false} />
         </mesh>
       )}
+      {aurora > 0 &&
+        [1, -1].map((pole) =>
+          [0, 1, 2, 3, 4].map((j) => {
+            const lat = ((70 - aurora * 38 - j * 3.5) * Math.PI) / 180;
+            const r = radius * 1.03 * Math.cos(lat);
+            return (
+              <mesh key={`${pole}${j}`} position={[0, pole * radius * 1.03 * Math.sin(lat), 0]} rotation={[Math.PI / 2, 0, time * 0.02 * pole]}>
+                <torusGeometry args={[r, 0.025 + (j % 3) * 0.02, 6, 96]} />
+                <meshBasicMaterial color={['#4ade80', '#34f5a0', '#2dd4bf', '#a78bfa', '#f472b6'][j]} transparent opacity={(0.6 - j * 0.1) * Math.min(1, aurora * 2) * (0.8 + 0.2 * Math.sin(time * 0.3 + j * 2))} blending={THREE.AdditiveBlending} depthWrite={false} />
+              </mesh>
+            );
+          })
+        )}
       {flood > 0 && (
         <mesh rotation={[0, rotation, 0]}>
           <sphereGeometry args={[radius * 1.005, 64, 48]} />
