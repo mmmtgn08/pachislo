@@ -41,13 +41,13 @@ export const EarthIntro: React.FC<SceneProps> = ({frame, frames, variant}) => {
 export const EarthEnd: React.FC<SceneProps> = ({frame, frames, event = 'crumble', variant}) => {
   const k = ease(prog(frame, 10, frames * 0.75));
   const zoomOut = event === 'crumble' || event === 'impact' ? lerp(7.5, 12, k) : lerp(6.5, 8, k);
-  const sunI = event === 'dark' ? 2.4 * (1 - k * 0.95) : 2.4;
+  const sunI = event === 'dark' ? 2.4 * (1 - k * 0.95) : event === 'aurora' ? 2.4 * (1 - k * 0.85) : 2.4;
   const side = [0, -2, 2][variant % 3];
   return (
     <>
       <color attach="background" args={['#02030a']} />
       <Cam pos={[side, 0.6, zoomOut]} />
-      <ambientLight intensity={event === 'dark' ? 0.25 * (1 - k * 0.7) : 0.35} />
+      <ambientLight intensity={event === 'dark' || event === 'aurora' ? 0.25 * (1 - k * 0.7) : 0.35} />
       <directionalLight position={[5, 2, 5]} intensity={sunI} />
       <Stars />
       <Earth
@@ -61,6 +61,8 @@ export const EarthEnd: React.FC<SceneProps> = ({frame, frames, event = 'crumble'
         burn={event === 'burn' ? k : 0}
         flood={event === 'flood' ? k : 0}
         dry={event === 'dry' ? k : 0}
+        aurora={event === 'aurora' ? k : 0}
+        time={frame}
       />
       {event === 'impact' && <AsteroidHit frame={frame} frames={frames} />}
     </>

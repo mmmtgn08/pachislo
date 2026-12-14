@@ -32,7 +32,7 @@ export const EVENTS = ['none', 'stall', 'float', 'dark', 'freeze', 'wind', 'vani
 export type SceneEvent = (typeof EVENTS)[number];
 
 /** 地球のエンディング */
-export const ENDINGS = ['crumble', 'ice', 'dark', 'fine', 'float', 'impact', 'burn', 'flood', 'dry'] as const;
+export const ENDINGS = ['crumble', 'ice', 'dark', 'fine', 'float', 'impact', 'burn', 'flood', 'dry', 'aurora'] as const;
 
 export type Scene = {
   type: SceneType;
