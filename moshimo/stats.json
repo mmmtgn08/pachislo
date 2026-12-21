@@ -1,10 +1,10 @@
 {
  "analytics": {},
- "updated": "2026-12-20 08:52",
+ "updated": "2026-12-21 09:24",
  "channel": {
-  "subscribers": 36,
-  "views": 62856,
-  "videos": 54
+  "subscribers": 35,
+  "views": 64841,
+  "videos": 56
  },
  "videos": {
   "uUXOzAz0WQk": {
@@ -28,7 +28,7 @@
    "comment": 0
   },
   "HVGyBvj1yik": {
-   "view": 4110,
+   "view": 4111,
    "like": 31,
    "comment": 0
   },
@@ -53,7 +53,7 @@
    "comment": 3
   },
   "ciKSfOByyl8": {
-   "view": 1897,
+   "view": 1898,
    "like": 18,
    "comment": 3
   },
@@ -93,7 +93,7 @@
    "comment": 5
   },
   "OT6d5g2wbVA": {
-   "view": 1099,
+   "view": 1100,
    "like": 5,
    "comment": 1
   },
@@ -138,8 +138,8 @@
    "comment": 1
   },
   "kviX03eXIrQ": {
-   "view": 1528,
-   "like": 4,
+   "view": 1529,
+   "like": 5,
    "comment": 1
   },
   "7lpPvlaFUck": {
@@ -183,12 +183,12 @@
    "comment": 1
   },
   "JPCwE_mm1cs": {
-   "view": 1183,
+   "view": 1186,
    "like": 5,
    "comment": 3
   },
   "QjPYykL46Q4": {
-   "view": 1104,
+   "view": 1105,
    "like": 6,
    "comment": 5
   },
@@ -198,7 +198,7 @@
    "comment": 1
   },
   "YzJnKeqCEMY": {
-   "view": 1211,
+   "view": 1212,
    "like": 4,
    "comment": 1
   },
@@ -208,53 +208,63 @@
    "comment": 3
   },
   "wdSUFieOQvE": {
-   "view": 1104,
+   "view": 1108,
    "like": 5,
    "comment": 1
   },
   "iahGqiyVEXM": {
-   "view": 1011,
+   "view": 1013,
    "like": 4,
    "comment": 1
   },
   "04vmVne-L1E": {
-   "view": 1024,
+   "view": 1030,
    "like": 5,
    "comment": 1
   },
   "8IlG0NWAb0g": {
-   "view": 1062,
+   "view": 1065,
    "like": 6,
    "comment": 1
   },
   "pE13c-KeWlE": {
-   "view": 1124,
+   "view": 1129,
    "like": 8,
    "comment": 1
   },
   "dOCEgMHJ-60": {
-   "view": 698,
+   "view": 705,
    "like": 8,
    "comment": 1
   },
   "a3vFAeDCu3k": {
-   "view": 1023,
+   "view": 1042,
    "like": 5,
    "comment": 1
   },
   "2Tpf3MF0FiI": {
-   "view": 748,
-   "like": 4,
+   "view": 767,
+   "like": 5,
    "comment": 1
   },
   "C7qXZuAxhs0": {
-   "view": 900,
-   "like": 7,
+   "view": 1072,
+   "like": 8,
    "comment": 1
   },
   "zQ6v_sJ97y8": {
-   "view": 884,
-   "like": 10,
+   "view": 1080,
+   "like": 13,
+   "comment": 1
+  },
+  "_PouW4Pb8oc": {
+   "view": 971,
+   "like": 0,
+   "comment": 1
+  },
+  "v0AuMwTAlhQ": {
+   "view": 783,
+   "like": 6,
    "comment": 1
   }
  }
