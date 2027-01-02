@@ -1,10 +1,10 @@
 {
  "analytics": {},
- "updated": "2027-01-01 10:54",
+ "updated": "2027-01-02 10:59",
  "channel": {
   "subscribers": 42,
-  "views": 82670,
-  "videos": 78
+  "views": 83281,
+  "videos": 80
  },
  "videos": {
   "uUXOzAz0WQk": {
@@ -63,7 +63,7 @@
    "comment": 1
   },
   "rNm4fNZN9uw": {
-   "view": 1205,
+   "view": 1207,
    "like": 1,
    "comment": 3
   },
@@ -183,7 +183,7 @@
    "comment": 1
   },
   "JPCwE_mm1cs": {
-   "view": 1191,
+   "view": 1193,
    "like": 5,
    "comment": 3
   },
@@ -213,7 +213,7 @@
    "comment": 1
   },
   "iahGqiyVEXM": {
-   "view": 1028,
+   "view": 1029,
    "like": 4,
    "comment": 1
   },
@@ -243,7 +243,7 @@
    "comment": 1
   },
   "2Tpf3MF0FiI": {
-   "view": 782,
+   "view": 783,
    "like": 5,
    "comment": 1
   },
@@ -318,7 +318,7 @@
    "comment": 1
   },
   "4fXr-8KFZv0": {
-   "view": 1205,
+   "view": 1207,
    "like": 4,
    "comment": 1
   },
@@ -328,7 +328,7 @@
    "comment": 1
   },
   "fy6D7yr3Dqs": {
-   "view": 562,
+   "view": 563,
    "like": 2,
    "comment": 1
   },
@@ -338,7 +338,7 @@
    "comment": 1
   },
   "ZOyLxSvP_q4": {
-   "view": 705,
+   "view": 706,
    "like": 5,
    "comment": 1
   },
@@ -353,28 +353,38 @@
    "comment": 1
   },
   "aoUWOUC6tmw": {
-   "view": 200,
+   "view": 201,
    "like": 1,
    "comment": 1
   },
   "wPcMAHkLf9o": {
-   "view": 1083,
-   "like": 8,
+   "view": 1092,
+   "like": 9,
    "comment": 3
   },
   "QNuO0iliWMU": {
-   "view": 272,
+   "view": 294,
    "like": 2,
    "comment": 1
   },
   "AEiR512DWe4": {
-   "view": 383,
-   "like": 3,
+   "view": 533,
+   "like": 4,
    "comment": 3
   },
   "NcYQ8YL9ubQ": {
-   "view": 122,
-   "like": 2,
+   "view": 348,
+   "like": 3,
+   "comment": 1
+  },
+  "rphgptOJTBs": {
+   "view": 100,
+   "like": 1,
+   "comment": 1
+  },
+  "MfgUkoW-cWc": {
+   "view": 167,
+   "like": 0,
    "comment": 1
   }
  }
